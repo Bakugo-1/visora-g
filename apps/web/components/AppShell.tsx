@@ -43,7 +43,7 @@ export default function AppShell({ children, active }: { children: ReactNode; ac
         </nav>
       </aside>
 
-      <main className="app-main">
+      <main className="app-main" id="main-content">
         <header className="app-topbar">
           <button className="search-box" type="button" aria-label="Search Visora">
             <Search size={19} strokeWidth={1.8} aria-hidden="true" />

@@ -18,7 +18,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <ClerkProvider>
       <html lang="en" className={manrope.variable}>
-        <body>{children}</body>
+        <body>
+          <a className="skip-link" href="#main-content">
+            Skip to main content
+          </a>
+          {children}
+        </body>
       </html>
     </ClerkProvider>
   );

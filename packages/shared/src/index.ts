@@ -212,3 +212,78 @@ export interface AiConversationSummary {
 export interface AiConversationDetail extends AiConversationSummary {
   messages: AiMessage[];
 }
+
+export interface CommunityAuthorSummary {
+  id: string;
+  name: string;
+  initials: string;
+  avatarUrl: string | null;
+  university?: string | null;
+  program?: string | null;
+  followed?: boolean;
+}
+
+export interface CommunityComment {
+  id: string;
+  content: string;
+  createdAt: string;
+  author: CommunityAuthorSummary;
+  replies: Array<CommunityComment & { replies?: CommunityComment[] }>;
+}
+
+export interface CommunityPost {
+  id: string;
+  content: string;
+  createdAt: string;
+  author: CommunityAuthorSummary;
+  media: Array<{ id: string; fileKey: string; mimeType: string }>;
+  likeCount: number;
+  commentCount: number;
+  savedCount: number;
+  liked: boolean;
+  saved: boolean;
+  isOwn: boolean;
+  comments: CommunityComment[];
+}
+
+export interface CommunityFeed {
+  university: string;
+  peerCount: number;
+  peers: CommunityAuthorSummary[];
+  posts: CommunityPost[];
+  followed?: boolean;
+}
+
+export interface ProfilePreferences {
+  emailNotifications: boolean;
+  studyReminders: boolean;
+  communityUpdates: boolean;
+}
+
+export interface StudentProfileOverview {
+  student: { id: string; displayName: string; email: string; avatarUrl: string | null; bio: string | null; phoneNumber: string | null; memberSince: string };
+  academic: { university: string; universityShortName: string | null; program: string; level: string; semester: string | null; matricNumber: string | null } | null;
+  interests: string[];
+  preferences: ProfilePreferences;
+  metrics: { materialsViewed: number; savedMaterials: number; completedAttempts: number; practiceAnswers: number; communityPosts: number; postReplies: number; savedPosts: number };
+}
+
+export interface ProfileSavedContent {
+  materials: Array<{ id: string; title: string; type: string; externalUrl: string | null; course: { id: string; code: string; title: string } | null; topic: { id: string; title: string } | null; savedAt: string }>;
+  posts: Array<{ id: string; content: string; createdAt: string; savedAt: string; authorName: string }>;
+}
+
+export interface StudentNotification {
+  id: string;
+  type: string;
+  title: string;
+  message: string;
+  link: string | null;
+  readAt: string | null;
+  createdAt: string;
+}
+
+export interface StudentNotifications {
+  unreadCount: number;
+  notifications: StudentNotification[];
+}

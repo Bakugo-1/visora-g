@@ -107,6 +107,13 @@ enum ReportStatus {
   DISMISSED
 }
 
+enum AdminInvitationStatus {
+  PENDING
+  ACCEPTED
+  EXPIRED
+  REVOKED
+}
+
 model User {
   id          String     @id @default(uuid()) @db.Uuid
   clerkUserId String     @unique
@@ -117,6 +124,7 @@ model User {
   status      UserStatus @default(ACTIVE)
 
   profile    StudentProfile?
+  preferences AccountPreference?
   enrollment StudentEnrollment?
   roles      UserRole[]
 
@@ -143,6 +151,7 @@ model User {
   moderationActions    ModerationAction[] @relation("Moderator")
   auditLogs            AuditLog[]
   announcementsCreated Announcement[]     @relation("AnnouncementCreator")
+  adminInvitationsCreated AdminInvitation[]  @relation("AdminInvitationCreator")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -157,6 +166,7 @@ model StudentProfile {
   displayName String?
   bio         String?
   phoneNumber String?
+  interests   String[] @default([])
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -841,4 +851,38 @@ model AiMessage {
   conversation AiConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 
   @@index([conversationId, createdAt])
+}
+
+model AccountPreference {
+  id                 String  @id @default(uuid()) @db.Uuid
+  userId             String  @unique @db.Uuid
+  emailNotifications Boolean @default(true)
+  studyReminders     Boolean @default(true)
+  communityUpdates   Boolean @default(true)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AdminInvitation {
+  id           String                @id @default(uuid()) @db.Uuid
+  email        String
+  roleName     RoleName
+  tokenHash    String                @unique
+  status       AdminInvitationStatus @default(PENDING)
+  invitedById  String                @db.Uuid
+  acceptedById String?               @db.Uuid
+  expiresAt    DateTime
+  acceptedAt   DateTime?
+  revokedAt    DateTime?
+
+  invitedBy User @relation("AdminInvitationCreator", fields: [invitedById], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email, status])
+  @@index([invitedById, createdAt])
 }

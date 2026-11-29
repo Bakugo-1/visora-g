@@ -31,4 +31,14 @@ export class UsersController {
   async onboarding(@Auth() auth: AuthContext, @Body() body: CompleteOnboardingDto) {
     return this.users.completeOnboarding(auth.clerkUserId, body);
   }
+
+  @Post("admin-invitations/accept")
+  acceptAdminInvitation(@Auth() auth: AuthContext, @Body() body: Record<string, unknown>) {
+    return this.users.acceptAdminInvitation(auth.clerkUserId, body);
+  }
+
+  @Post("admin-bootstrap")
+  bootstrapAdmin(@Auth() auth: AuthContext, @Body() body: Record<string, unknown>) {
+    return this.users.bootstrapSuperAdmin(auth.clerkUserId, body);
+  }
 }
