@@ -1,6 +1,11 @@
 export function getApiUrl() {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
-  if (apiUrl) return apiUrl.replace(/\/+$/, "");
+  const configured = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
+  if (configured) {
+    if (/^https?:\/\//i.test(configured)) return configured;
+
+    const isLocalhost = /^localhost(?::\d+)?(?:\/|$)/i.test(configured) || /^127\.0\.0\.1(?::\d+)?(?:\/|$)/.test(configured);
+    return `${isLocalhost ? "http" : "https"}://${configured}`;
+  }
 
   if (process.env.NODE_ENV === "production") {
     throw new Error("Production API URL is not configured. Set NEXT_PUBLIC_API_URL in the student Vercel project and redeploy.");
