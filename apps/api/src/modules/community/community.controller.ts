@@ -1,7 +1,9 @@
-import { Body, Controller, Delete, Get, Param, Post, Put, Query, UseGuards } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, Post, Put, Query, UploadedFiles, UseGuards, UseInterceptors } from "@nestjs/common";
+import { FilesInterceptor } from "@nestjs/platform-express";
 import { Auth, type AuthContext } from "../../common/auth.decorator";
 import { ClerkAuthGuard } from "../../common/auth.guard";
 import { CommunityService } from "./community.service";
+import type { UploadedCommunityImage } from "../../common/material-storage.service";
 
 @Controller("community")
 @UseGuards(ClerkAuthGuard)
@@ -18,8 +20,9 @@ export class CommunityController {
   }
 
   @Post("posts")
-  createPost(@Auth() auth: AuthContext, @Body() body: Record<string, unknown>) {
-    return this.community.createPost(auth.clerkUserId, body);
+  @UseInterceptors(FilesInterceptor("images", 4, { limits: { fileSize: 8 * 1024 * 1024, files: 4 } }))
+  createPost(@Auth() auth: AuthContext, @Body() body: Record<string, unknown>, @UploadedFiles() images: UploadedCommunityImage[] = []) {
+    return this.community.createPost(auth.clerkUserId, body, images);
   }
 
   @Delete("posts/:postId")

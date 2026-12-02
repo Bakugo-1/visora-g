@@ -2,10 +2,11 @@ import { BadRequestException, ForbiddenException, Injectable, NotFoundException 
 import { AdminInvitationStatus, MaterialStatus, ReportStatus, RoleName } from "@prisma/client";
 import { PrismaService } from "../../common/prisma.service";
 import { createHash, randomBytes } from "crypto";
+import { MaterialStorageService } from "../../common/material-storage.service";
 
 @Injectable()
 export class AdminService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService, private readonly materialStorage: MaterialStorageService) {}
 
   private async getActor(clerkUserId: string) {
     const actor = await this.prisma.user.findUnique({ where: { clerkUserId }, include: { roles: { include: { role: true } } } });
@@ -59,7 +60,13 @@ export class AdminService {
   }
 
   async getMaterials() {
-    return this.prisma.learningMaterial.findMany({ orderBy: { createdAt: "desc" }, take: 100, include: { course: { select: { code: true, title: true } }, topic: { select: { title: true } }, uploader: { select: { firstName: true, lastName: true, profile: { select: { displayName: true } } } } } });
+    const materials = await this.prisma.learningMaterial.findMany({ orderBy: { createdAt: "desc" }, take: 100, include: { course: { select: { code: true, title: true } }, topic: { select: { title: true } }, uploader: { select: { firstName: true, lastName: true, profile: { select: { displayName: true } } } } } });
+    return Promise.all(materials.map(async ({ fileKey, fileSize, originalName, ...material }) => ({
+      ...material,
+      fileSize: fileSize?.toString() ?? null,
+      originalName,
+      fileUrl: fileKey ? await this.materialStorage.createReadUrl(fileKey, originalName) : null,
+    })));
   }
 
   async updateMaterialStatus(clerkUserId: string, materialId: string, body: Record<string, unknown>) {
@@ -71,7 +78,7 @@ export class AdminService {
     if (!material) throw new NotFoundException("Material not found");
     const updated = await this.prisma.learningMaterial.update({ where: { id: materialId }, data: { status, rejectionReason: status === MaterialStatus.REJECTED && typeof body.reason === "string" ? body.reason.trim().slice(0, 500) : null, reviewerId: actor.id, reviewedAt: new Date() } });
     await this.audit(actor.id, "UPDATE_STATUS", "LEARNING_MATERIAL", materialId, { status });
-    return updated;
+    return { ...updated, fileSize: updated.fileSize?.toString() ?? null };
   }
 
   async getReports() {

@@ -1,0 +1,98 @@
+/* Visora AI dark chat — high-contrast sent and received message bubbles. */
+:root[data-theme="dark"] .ai-chat-card {
+  border-color: #294047 !important;
+  background: linear-gradient(180deg, #102027, #0f1e24) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .ai-message-list {
+  color: #EDF6F5;
+}
+
+:root[data-theme="dark"] .ai-message p,
+:root[data-theme="dark"] .ai-message-user p,
+:root[data-theme="dark"] .ai-message-assistant p,
+:root[data-theme="dark"] .ai-markdown,
+:root[data-theme="dark"] .ai-markdown li,
+:root[data-theme="dark"] .ai-markdown p,
+:root[data-theme="dark"] .ai-thinking {
+  color: #EDF6F5 !important;
+}
+
+:root[data-theme="dark"] .ai-message-user > div {
+  border: 1px solid #3D6669 !important;
+  background: #1C4A4C !important;
+  color: #F4FAF9 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .16);
+}
+
+:root[data-theme="dark"] .ai-message-user p {
+  color: #FFFFFF !important;
+  font-weight: 600;
+}
+
+:root[data-theme="dark"] .ai-message-assistant > div {
+  border-color: #294047 !important;
+  background: #17282E !important;
+  color: #EDF6F5 !important;
+}
+
+:root[data-theme="dark"] .ai-markdown h3,
+:root[data-theme="dark"] .ai-markdown strong {
+  color: #FFFFFF !important;
+}
+
+:root[data-theme="dark"] .ai-markdown code {
+  border: 1px solid #355159;
+  background: #1C3439;
+  color: #AEE0D8 !important;
+}
+
+:root[data-theme="dark"] .ai-markdown hr,
+:root[data-theme="dark"] .ai-citations {
+  border-color: #294047 !important;
+}
+
+:root[data-theme="dark"] .ai-citations strong,
+:root[data-theme="dark"] .ai-citations a,
+:root[data-theme="dark"] .ai-citations span {
+  color: #A8DDD5 !important;
+}
+
+:root[data-theme="dark"] .ai-citations a,
+:root[data-theme="dark"] .ai-citations span {
+  border: 1px solid #294047;
+  background: #1A3538;
+}
+
+:root[data-theme="dark"] .ai-composer,
+:root[data-theme="dark"] .ai-composer textarea {
+  border-color: #294047 !important;
+  background: #17282E !important;
+  color: #EDF6F5 !important;
+}
+
+:root[data-theme="dark"] .ai-composer textarea::placeholder {
+  color: #8FA1A4 !important;
+}
+
+:root[data-theme="dark"] .ai-add-button {
+  border-color: #294047 !important;
+  background: #1A3538 !important;
+  color: #78CBC2 !important;
+}
+
+:root[data-theme="dark"] .ai-send-button {
+  background: #67C6BB !important;
+  color: #092026 !important;
+}
+
+:root[data-theme="dark"] .ai-send-button:disabled {
+  background: #294047 !important;
+  color: #87999C !important;
+}
+
+:root[data-theme="dark"] .ai-composer-note,
+:root[data-theme="dark"] .ai-thinking {
+  color: #A7B7BA !important;
+}

@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import AppShell from "../../components/AppShell";
 import "./home.css";
+import "./home-dark.css";
 
 interface DashboardData {
   onboardingComplete: boolean;

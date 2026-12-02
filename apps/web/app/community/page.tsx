@@ -1,11 +1,13 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useState } from "react";
-import { ArrowUpRight, Bookmark, Heart, MessageCircle, MoreHorizontal, Plus, Search, Share2, Trash2, UsersRound } from "lucide-react";
+import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Bookmark, Heart, ImagePlus, MessageCircle, MoreHorizontal, Plus, Search, Share2, Trash2, UsersRound, X } from "lucide-react";
 import { useAuth } from "@clerk/nextjs";
 import type { CommunityFeed, CommunityPost } from "@visora/shared";
 import AppShell from "../../components/AppShell";
 import "./community.css";
+import "./community-layout.css";
+import "./community-composer.css";
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
@@ -18,6 +20,12 @@ export default function CommunityPage() {
   const [error, setError] = useState("");
   const [composerOpen, setComposerOpen] = useState(false);
   const [content, setContent] = useState("");
+  const [images, setImages] = useState<File[]>([]);
+  const [imagePreviews, setImagePreviews] = useState<string[]>([]);
+  const [posting, setPosting] = useState(false);
+  const [composerError, setComposerError] = useState("");
+  const composerRef = useRef<HTMLDivElement>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
   const [commentPostId, setCommentPostId] = useState<string | null>(null);
   const [comment, setComment] = useState("");
 
@@ -26,7 +34,7 @@ export default function CommunityPage() {
     if (!token) throw new Error("Your session could not be verified.");
     const response = await fetch(`${apiUrl}${path}`, {
       ...init,
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}`, ...init?.headers },
+      headers: { Authorization: `Bearer ${token}`, ...init?.headers },
       cache: "no-store",
     });
     if (!response.ok) throw new Error((await response.json().catch(() => null))?.message || "Community request failed.");
@@ -42,14 +50,64 @@ export default function CommunityPage() {
 
   useEffect(() => { void loadFeed(); }, [loadFeed]);
 
-  async function createPost(event: FormEvent) {
+  async function createPost(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!content.trim()) return;
+    if (!content.trim() && !images.length) return;
+    if (images.length > 4) {
+      setComposerError("Attach up to four images per post.");
+      return;
+    }
+    if (images.some((image) => image.size > 8 * 1024 * 1024)) {
+      setComposerError("Each image must be smaller than 8 MB.");
+      return;
+    }
+    setPosting(true);
+    setComposerError("");
     try {
-      await authorizedFetch("/community/posts", { method: "POST", body: JSON.stringify({ content }) });
-      setContent(""); setComposerOpen(false); await loadFeed();
-    } catch (reason) { setError(reason instanceof Error ? reason.message : "Could not create post."); }
+      const body = new FormData();
+      body.set("content", content.trim());
+      images.forEach((image) => body.append("images", image));
+      await authorizedFetch("/community/posts", { method: "POST", body });
+      setContent(""); setImages([]); setComposerOpen(false); await loadFeed();
+    } catch (reason) { setComposerError(reason instanceof Error ? reason.message : "Could not create post."); }
+    finally { setPosting(false); }
   }
+
+  function addImages(files: FileList | null) {
+    if (!files) return;
+    const selected = Array.from(files);
+    const validTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
+    if (selected.some((file) => !validTypes.has(file.type))) {
+      setComposerError("Choose JPG, PNG, or WebP images.");
+      return;
+    }
+    if (selected.some((file) => file.size > 8 * 1024 * 1024)) {
+      setComposerError("Each image must be smaller than 8 MB.");
+      return;
+    }
+    if (images.length + selected.length > 4) {
+      setComposerError("Attach up to four images per post.");
+      return;
+    }
+    setComposerError("");
+    setImages((current) => [...current, ...selected]);
+  }
+
+  useEffect(() => {
+    const urls = images.map((image) => URL.createObjectURL(image));
+    setImagePreviews(urls);
+    return () => urls.forEach((url) => URL.revokeObjectURL(url));
+  }, [images]);
+
+  useEffect(() => {
+    if (!composerOpen) return;
+    composerRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setComposerOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [composerOpen]);
 
   async function togglePost(post: CommunityPost, action: "like" | "save") {
     try {
@@ -108,20 +166,40 @@ export default function CommunityPage() {
 
       {error && <div className="alert alert-danger community-alert" role="alert">{error}</div>}
 
-      {composerOpen && <section className="community-composer card"><form onSubmit={createPost}><div><strong>Share with your community</strong><button type="button" onClick={() => setComposerOpen(false)} aria-label="Close composer">×</button></div><textarea value={content} onChange={(event) => setContent(event.target.value)} maxLength={3000} rows={5} placeholder="Ask a question or share a study insight…" /><div><span>{content.length}/3000</span><button type="submit" className="button button-primary" disabled={!content.trim()}>Post</button></div></form></section>}
+      {composerOpen ? (
+        <div className="community-composer-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setComposerOpen(false); }}>
+          <section className="community-composer-sheet" ref={composerRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="community-composer-title">
+            <header className="community-composer-header"><div><span className="community-composer-kicker">YOUR UNIVERSITY COMMUNITY</span><h2 id="community-composer-title">Create a post</h2></div><button type="button" className="community-composer-close" onClick={() => setComposerOpen(false)} aria-label="Close post composer"><X size={19} /></button></header>
+            <form onSubmit={(event) => void createPost(event)}>
+              <div className="community-composer-author"><span className="community-avatar">ME</span><div><strong>Share with classmates</strong><small>Visible to your university community</small></div></div>
+              <textarea className="community-composer-textarea" autoFocus value={content} onChange={(event) => setContent(event.target.value)} maxLength={3000} rows={5} placeholder="What would you like to share?" aria-label="Post text" />
+              {images.length ? <div className="community-image-preview-grid">{images.map((image, index) => <div className="community-image-preview" key={`${image.name}-${image.lastModified}-${index}`}><img src={imagePreviews[index]} alt={`Selected attachment ${index + 1}`} /><button type="button" aria-label={`Remove ${image.name}`} onClick={() => setImages((current) => current.filter((_, itemIndex) => itemIndex !== index))}><X size={15} /></button></div>)}</div> : null}
+              {composerError ? <p className="community-composer-error" role="alert">{composerError}</p> : null}
+              <div className="community-composer-tools"><span>Add to your post</span><div><button type="button" onClick={() => imageInputRef.current?.click()} disabled={images.length >= 4}><ImagePlus size={17} /> Photo <small>{images.length}/4</small></button></div><input ref={imageInputRef} className="community-image-input" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(event) => { addImages(event.target.files); event.currentTarget.value = ""; }} /></div>
+              <footer className="community-composer-footer"><span>{content.length}/3000</span><button type="submit" className="button button-primary" disabled={posting || (!content.trim() && !images.length)}>{posting ? "Posting…" : "Post"}</button></footer>
+            </form>
+          </section>
+        </div>
+      ) : null}
 
       <div className="community-layout">
         <main>
-          <div className="community-toolbar"><label><Search size={16} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search discussions" aria-label="Search discussions" /></label><div>{["Latest", "Popular", "Following"].map((item) => <button key={item} type="button" className={filter === item ? "active" : ""} onClick={() => setFilter(item)}>{item}</button>)}</div></div>
+          <div className="community-toolbar">
+            <label className="community-search"><Search size={16} aria-hidden="true" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search discussions" aria-label="Search discussions" /></label>
+            <div className="community-feed-tabs" role="tablist" aria-label="Community feed filter">
+              {["Latest", "Popular", "Following"].map((item) => <button key={item} type="button" role="tab" aria-selected={filter === item} className={filter === item ? "active" : ""} onClick={() => setFilter(item)}>{item}</button>)}
+            </div>
+          </div>
 
           {loading ? <div className="community-feed"><span className="skeleton community-skeleton" /><span className="skeleton community-skeleton" /></div> : !feed?.posts.length ? (
-            <div className="empty-state"><span className="empty-state-icon"><UsersRound size={22} /></span><h2>No discussions found</h2><p>Start the conversation or adjust your search and feed filter.</p><button type="button" className="button button-primary" onClick={() => setComposerOpen(true)}>Create post</button></div>
+            <div className="empty-state community-empty-state"><span className="empty-state-icon"><UsersRound size={22} /></span><h2>No discussions found</h2><p>Start a conversation with your classmates, or adjust your search and feed filter.</p><button type="button" className="button button-primary" onClick={() => setComposerOpen(true)}><Plus size={16} /> Create a post</button></div>
           ) : (
             <section className="community-feed">
               {feed.posts.map((post) => (
                 <article className="community-post-card" id={`post-${post.id}`} key={post.id}>
                   <header><span className="community-avatar">{post.author.initials}</span><div><strong>{post.author.name}</strong><span>{post.author.program || feed.university} · {new Date(post.createdAt).toLocaleString()}</span></div><div className="community-post-menu"><button type="button" aria-label="Report post" onClick={() => reportPost(post.id)}>Report</button>{post.isOwn && <button type="button" aria-label="Delete post" onClick={() => deletePost(post.id)}><Trash2 size={15} /></button>}<button type="button" aria-label="Post options"><MoreHorizontal size={18} /></button></div></header>
                   <p>{post.content}</p>
+                  {post.media?.length ? <div className={`community-post-media media-count-${Math.min(post.media.length, 4)}`}>{post.media.map((media) => <img src={media.url} alt="Image shared in this post" key={media.id} loading="lazy" />)}</div> : null}
                   <footer><button type="button" className={post.liked ? "active" : ""} onClick={() => togglePost(post, "like")}><Heart size={16} fill={post.liked ? "currentColor" : "none"} /> {post.likeCount}</button><button type="button" onClick={() => setCommentPostId(commentPostId === post.id ? null : post.id)}><MessageCircle size={16} /> {post.commentCount} replies</button><button type="button" className={post.saved ? "active" : ""} aria-label="Bookmark post" onClick={() => togglePost(post, "save")}><Bookmark size={16} fill={post.saved ? "currentColor" : "none"} /></button><button type="button" aria-label="Share post" onClick={() => sharePost(post)}><Share2 size={16} /></button></footer>
 
                   {post.comments.length > 0 && <div className="community-comments">{post.comments.map((item) => <article key={item.id}><span>{item.author.initials}</span><div><strong>{item.author.name}</strong><p>{item.content}</p>{item.replies?.map((reply) => <div className="community-reply" key={reply.id}><strong>{reply.author.name}</strong><p>{reply.content}</p></div>)}</div></article>)}</div>}

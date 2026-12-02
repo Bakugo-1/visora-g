@@ -1,8 +1,10 @@
-import { Body, Controller, Delete, Get, Param, Post, Put, Query, UseGuards } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, Post, Put, Query, UploadedFile, UseGuards, UseInterceptors } from "@nestjs/common";
+import { FileInterceptor } from "@nestjs/platform-express";
 import type { SubmitLearningMaterialInput } from "@visora/shared";
 import { Auth, type AuthContext } from "../../common/auth.decorator";
 import { ClerkAuthGuard } from "../../common/auth.guard";
 import { LearningService } from "./learning.service";
+import type { UploadedPdf } from "../../common/material-storage.service";
 
 @Controller("learning")
 @UseGuards(ClerkAuthGuard)
@@ -65,7 +67,8 @@ export class LearningController {
   }
 
   @Post("materials")
-  submitMaterial(@Auth() auth: AuthContext, @Body() input: SubmitLearningMaterialInput) {
-    return this.learning.submitMaterial(auth.clerkUserId, input);
+  @UseInterceptors(FileInterceptor("file", { limits: { fileSize: 20 * 1024 * 1024, files: 1 } }))
+  submitMaterial(@Auth() auth: AuthContext, @Body() input: SubmitLearningMaterialInput, @UploadedFile() file?: UploadedPdf) {
+    return this.learning.submitMaterial(auth.clerkUserId, input, file);
   }
 }

@@ -9,8 +9,10 @@ interface Program { id: string; name: string; code?: string | null }
 interface Level { id: string; name: string }
 
 export default function OnboardingPage() {
-  const { getToken } = useAuth();
+  const { getToken, isLoaded, isSignedIn } = useAuth();
   const { user } = useUser();
+  const [accountStatus, setAccountStatus] = useState<"checking" | "ready" | "error">("checking");
+  const [accountRetry, setAccountRetry] = useState(0);
   const [universities, setUniversities] = useState<University[]>([]);
   const [programs, setPrograms] = useState<Program[]>([]);
   const [levels, setLevels] = useState<Level[]>([]);
@@ -21,7 +23,44 @@ export default function OnboardingPage() {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [matricNumber, setMatricNumber] = useState("");
   const [error, setError] = useState("");
+  const [accountError, setAccountError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!isLoaded) return;
+    if (!isSignedIn) {
+      window.location.replace("/login");
+      return;
+    }
+    let cancelled = false;
+
+    async function checkExistingEnrollment() {
+      setAccountStatus("checking");
+      setAccountError("");
+      try {
+        const token = await getToken();
+        if (!token) throw new Error("Your sign-in session could not be verified.");
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001"}/users/provision`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!response.ok) throw new Error("We couldn't verify your student account. Please try again.");
+        const account = (await response.json()) as { enrollment?: { status?: string } | null };
+        if (!cancelled && account.enrollment?.status === "ACTIVE") window.location.replace("/home");
+        else if (!cancelled) setAccountStatus("ready");
+      } catch {
+        if (!cancelled) {
+          setAccountError("We couldn't verify your account. Check your connection and try again.");
+          setAccountStatus("error");
+        }
+      }
+    }
+
+    void checkExistingEnrollment();
+    return () => {
+      cancelled = true;
+    };
+  }, [accountRetry, getToken, isLoaded, isSignedIn]);
 
   useEffect(() => {
     fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001"}/academic/universities`)
@@ -90,8 +129,10 @@ export default function OnboardingPage() {
 
   return (
     <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 24 }}>
-      <section className="card" style={{ width: "min(760px, 100%)", padding: 32 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><Link href="/" className="wordmark" style={{ textDecoration: "none" }}><span className="mark">V</span><span>Visora</span></Link><span style={{ color: "var(--muted)", fontSize: 13 }}>Step 1 of 2</span></div>
+      {accountStatus === "checking" ? <section className="card" style={{ width: "min(440px, 100%)", padding: 32, textAlign: "center" }}><p style={{ color: "var(--muted)" }}>Checking your account…</p></section> : null}
+      {accountStatus === "error" ? <section className="card" style={{ width: "min(440px, 100%)", padding: 32, textAlign: "center" }}><h1>Account check unavailable</h1><p role="alert" style={{ color: "var(--muted)" }}>{accountError}</p><button className="button button-primary" type="button" onClick={() => setAccountRetry((value) => value + 1)}>Try again</button></section> : null}
+      {accountStatus === "ready" ? <section className="card" style={{ width: "min(760px, 100%)", padding: 32 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><Link href="/" className="wordmark" style={{ textDecoration: "none" }}><img className="app-logo-mark" src="/assets/images/visora.png" alt="" /><span>Visora</span></Link><span style={{ color: "var(--muted)", fontSize: 13 }}>Step 1 of 2</span></div>
         <h1 style={{ margin: "40px 0 8px", letterSpacing: "-.04em" }}>Where are you studying?</h1>
         <p style={{ color: "var(--muted)", marginBottom: 24 }}>This helps Visora organise the right courses and resources for you.</p>
 
@@ -109,7 +150,7 @@ export default function OnboardingPage() {
         <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 28 }}>
           <button className={`button button-primary${loading ? " button-loading" : ""}`} type="button" disabled={!universityId || !programId || !academicLevelId || loading} onClick={completeSetup}>Complete setup</button>
         </div>
-      </section>
+      </section> : null}
     </main>
   );
 }

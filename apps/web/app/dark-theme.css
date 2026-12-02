@@ -1,0 +1,532 @@
+/* Visora dark theme — intentionally overrides route cards and the shared app shell. */
+:root[data-theme="dark"] {
+  --canvas: #0b151a;
+  --surface: #122128;
+  --ink: #eef6f5;
+  --muted: #a9b7ba;
+  --line: #2a4147;
+  --brand-950: #071116;
+  --brand-900: #c8dfdc;
+  --brand-700: #67c6bb;
+  --brand-600: #82d3c9;
+  --brand-100: #1a3a3d;
+  --brand-50: #14272c;
+  --success: #70d2ad;
+  --success-soft: #17362f;
+  --warning: #edc277;
+  --warning-soft: #3a3220;
+  --danger: #ef9c9c;
+  --danger-soft: #402829;
+  --information: #91c0df;
+  --information-soft: #1b3648;
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, .14);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, .24);
+  --shadow-floating: 0 18px 48px rgba(0, 0, 0, .36);
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .app-shell,
+:root[data-theme="dark"] .app-main {
+  background: #0b151a;
+  color: #eef6f5;
+}
+
+:root[data-theme="dark"] .app-sidebar,
+:root[data-theme="dark"] .app-topbar {
+  border-color: #263b41;
+  background: rgba(11, 21, 26, .94);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .app-brand-badge,
+:root[data-theme="dark"] .search-box,
+:root[data-theme="dark"] .search-box kbd,
+:root[data-theme="dark"] .icon-button,
+:root[data-theme="dark"] .topbar-profile,
+:root[data-theme="dark"] .avatar,
+:root[data-theme="dark"] .app-sidebar .app-nav a .nav-icon-wrap {
+  border-color: #2a4147;
+  background: #13242a;
+  color: #b1c2c4;
+}
+
+:root[data-theme="dark"] .app-sidebar .app-nav a { color: #9fb1b4; }
+:root[data-theme="dark"] .app-sidebar .app-nav a:hover { border-color: #35545a; background: #14272d; color: #eff7f6; }
+:root[data-theme="dark"] .app-sidebar .app-nav a.active {
+  border-color: #31575a;
+  background: linear-gradient(100deg, #19383a, #13252a);
+  color: #eef8f6;
+  box-shadow: inset 3px 0 0 #67c6bb, 0 6px 18px rgba(0,0,0,.16);
+}
+:root[data-theme="dark"] .app-sidebar .app-nav a.active .nav-icon-wrap {
+  border-color: #67c6bb;
+  background: #67c6bb;
+  color: #092026;
+}
+:root[data-theme="dark"] .app-sidebar .app-nav a.active .nav-icon-wrap svg { color: #092026; }
+
+:root[data-theme="dark"] .premium-page-header h1,
+:root[data-theme="dark"] .page-heading h1,
+:root[data-theme="dark"] .dashboard-welcome h1,
+:root[data-theme="dark"] .profile-revamp-identity h1,
+:root[data-theme="dark"] .profile-name-block h1,
+:root[data-theme="dark"] .profile-stat-grid strong,
+:root[data-theme="dark"] .profile-section-heading h2,
+:root[data-theme="dark"] .profile-preferences-heading h2,
+:root[data-theme="dark"] .profile-academic-card h2,
+:root[data-theme="dark"] .profile-saved-list strong,
+:root[data-theme="dark"] .dashboard-course h3,
+:root[data-theme="dark"] .dashboard-list-copy strong,
+:root[data-theme="dark"] .dashboard-section-heading h2,
+:root[data-theme="dark"] .premium-section-heading h2,
+:root[data-theme="dark"] .practice-hero-copy h2,
+:root[data-theme="dark"] .community-post-card h2,
+:root[data-theme="dark"] .community-empty-state h2,
+:root[data-theme="dark"] .ai-chat-empty h2,
+:root[data-theme="dark"] .notification-panel-heading h2 {
+  color: #eff7f6;
+}
+
+:root[data-theme="dark"] .premium-page-header>div>p:last-child,
+:root[data-theme="dark"] .welcome-context,
+:root[data-theme="dark"] .welcome-date,
+:root[data-theme="dark"] .metric-label,
+:root[data-theme="dark"] .metric-trend,
+:root[data-theme="dark"] .dashboard-course p,
+:root[data-theme="dark"] .dashboard-list-copy span,
+:root[data-theme="dark"] .dashboard-list-row time,
+:root[data-theme="dark"] .dashboard-announcement time,
+:root[data-theme="dark"] .profile-revamp-meta small,
+:root[data-theme="dark"] .profile-revamp-meta strong,
+:root[data-theme="dark"] .profile-stat-grid p,
+:root[data-theme="dark"] .profile-stat-grid small,
+:root[data-theme="dark"] .profile-section-heading>span,
+:root[data-theme="dark"] .profile-empty-copy,
+:root[data-theme="dark"] .profile-preferences-heading p,
+:root[data-theme="dark"] .profile-preferences label,
+:root[data-theme="dark"] .profile-academic-card>p,
+:root[data-theme="dark"] .profile-academic-details small,
+:root[data-theme="dark"] .profile-saved-list p,
+:root[data-theme="dark"] .profile-edit-grid label,
+:root[data-theme="dark"] .community-post-card>p,
+:root[data-theme="dark"] .community-empty-state p,
+:root[data-theme="dark"] .community-post-card header>div span,
+:root[data-theme="dark"] .community-post-card footer button,
+:root[data-theme="dark"] .ai-chat-empty>p,
+:root[data-theme="dark"] .notification-list article>div p,
+:root[data-theme="dark"] .notification-list time,
+:root[data-theme="dark"] p,
+:root[data-theme="dark"] small {
+  color: #a9b8bb;
+}
+
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .premium-panel,
+:root[data-theme="dark"] .profile-revamp.profile-revamp,
+:root[data-theme="dark"] .profile-section-card,
+:root[data-theme="dark"] .profile-stat-grid article,
+:root[data-theme="dark"] .profile-edit-card,
+:root[data-theme="dark"] .profile-saved-list>a,
+:root[data-theme="dark"] .profile-saved-list>article,
+:root[data-theme="dark"] .profile-academic-details span,
+:root[data-theme="dark"] .profile-interest-tags span,
+:root[data-theme="dark"] .dashboard-metric,
+:root[data-theme="dark"] .dashboard-course,
+:root[data-theme="dark"] .dashboard-panel,
+:root[data-theme="dark"] .dashboard-notification-link,
+:root[data-theme="dark"] .practice-catalog,
+:root[data-theme="dark"] .practice-history,
+:root[data-theme="dark"] .practice-test-card,
+:root[data-theme="dark"] .practice-mode-card,
+:root[data-theme="dark"] .question-browser,
+:root[data-theme="dark"] .question-preview-card,
+:root[data-theme="dark"] .community-post-card,
+:root[data-theme="dark"] .community-panel,
+:root[data-theme="dark"] .community-guidelines,
+:root[data-theme="dark"] .community-composer-sheet,
+:root[data-theme="dark"] .notification-panel,
+:root[data-theme="dark"] .ai-chat-card,
+:root[data-theme="dark"] .ai-suggestions button,
+:root[data-theme="dark"] .ai-composer {
+  border-color: #2a4147;
+  background: #122128;
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .profile-revamp.profile-revamp {
+  background: linear-gradient(110deg, #173239 0%, #122128 58%, #183036 100%);
+}
+:root[data-theme="dark"] .profile-revamp-details,
+:root[data-theme="dark"] .profile-revamp-meta>span,
+:root[data-theme="dark"] .profile-section-card,
+:root[data-theme="dark"] .profile-preferences label,
+:root[data-theme="dark"] .profile-saved-list>a,
+:root[data-theme="dark"] .profile-saved-list>article,
+:root[data-theme="dark"] .profile-academic-details span,
+:root[data-theme="dark"] .profile-academic-card,
+:root[data-theme="dark"] .profile-edit-grid input,
+:root[data-theme="dark"] .profile-edit-grid textarea,
+:root[data-theme="dark"] .profile-revamp-edit,
+:root[data-theme="dark"] .profile-revamp .profile-revamp-identity>span {
+  border-color: #2a4147;
+  background: #17282e;
+  color: #edf6f5;
+}
+
+:root[data-theme="dark"] .profile-academic-card { background: linear-gradient(145deg, #17292f, #122128); }
+:root[data-theme="dark"] .profile-stat-icon,
+:root[data-theme="dark"] .profile-card-icon,
+:root[data-theme="dark"] .profile-interest-tags span,
+:root[data-theme="dark"] .nav-icon-wrap,
+:root[data-theme="dark"] .metric-icon,
+:root[data-theme="dark"] .practice-test-icon,
+:root[data-theme="dark"] .practice-mode-icon,
+:root[data-theme="dark"] .community-panel-icon,
+:root[data-theme="dark"] .notification-link-icon,
+:root[data-theme="dark"] .notification-list-icon,
+:root[data-theme="dark"] .ai-chat-mark,
+:root[data-theme="dark"] .material-type {
+  border-color: #2a4147;
+  background: #1b3538;
+  color: #77c9c0;
+}
+
+:root[data-theme="dark"] .profile-revamp .profile-revamp-identity>span,
+:root[data-theme="dark"] .profile-status,
+:root[data-theme="dark"] .profile-interest-tags span,
+:root[data-theme="dark"] .community-feed-tabs button.active,
+:root[data-theme="dark"] .community-composer-tools button,
+:root[data-theme="dark"] .question-type-pill,
+:root[data-theme="dark"] .badge,
+:root[data-theme="dark"] .badge-success {
+  background: #1b3538;
+  color: #9ddad1;
+}
+
+:root[data-theme="dark"] .button-secondary,
+:root[data-theme="dark"] .button-outline,
+:root[data-theme="dark"] .community-toolbar .community-search,
+:root[data-theme="dark"] .community-toolbar .community-feed-tabs,
+:root[data-theme="dark"] .community-composer-tools,
+:root[data-theme="dark"] .question-filter-grid select,
+:root[data-theme="dark"] .question-year-input,
+:root[data-theme="dark"] .practice-search,
+:root[data-theme="dark"] .practice-filters select,
+:root[data-theme="dark"] .field-input,
+:root[data-theme="dark"] .field-select,
+:root[data-theme="dark"] .field-textarea,
+:root[data-theme="dark"] .ai-composer textarea {
+  border-color: #2a4147;
+  background: #13242a;
+  color: #edf6f5;
+}
+
+:root[data-theme="dark"] .button-primary {
+  background: #67c6bb;
+  color: #092026;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .24);
+}
+:root[data-theme="dark"] .button-primary:not(:disabled):hover { background: #82d3c9; }
+:root[data-theme="dark"] .button-secondary { color: #edf6f5; }
+
+:root[data-theme="dark"] .premium-eyebrow,
+:root[data-theme="dark"] .admin-eyebrow,
+:root[data-theme="dark"] .dashboard-eyebrow,
+:root[data-theme="dark"] .profile-revamp-identity p,
+:root[data-theme="dark"] .profile-section-heading .premium-eyebrow,
+:root[data-theme="dark"] .community-composer-kicker {
+  color: #74cfc4;
+}
+
+:root[data-theme="dark"] .community-empty-state,
+:root[data-theme="dark"] .empty-state,
+:root[data-theme="dark"] .learn-empty,
+:root[data-theme="dark"] .skeleton,
+:root[data-theme="dark"] .practice-progress-ring,
+:root[data-theme="dark"] .dashboard-loading .skeleton,
+:root[data-theme="dark"] .profile-loading .skeleton {
+  border-color: #2a4147;
+  background: #112126;
+}
+
+:root[data-theme="dark"] .community-composer-backdrop,
+:root[data-theme="dark"] .dialog-backdrop {
+  background: rgba(3, 10, 13, .76);
+}
+
+:root[data-theme="dark"] .community-composer-header,
+:root[data-theme="dark"] .community-composer-tools,
+:root[data-theme="dark"] .community-composer-footer,
+:root[data-theme="dark"] .community-post-card footer,
+:root[data-theme="dark"] .community-comments,
+:root[data-theme="dark"] .question-result-heading,
+:root[data-theme="dark"] .notification-panel-heading,
+:root[data-theme="dark"] .notification-list article,
+:root[data-theme="dark"] .profile-saved-list>a,
+:root[data-theme="dark"] .profile-saved-list>article,
+:root[data-theme="dark"] .profile-preferences label,
+:root[data-theme="dark"] .dashboard-list-row,
+:root[data-theme="dark"] .practice-history-row,
+:root[data-theme="dark"] .practice-activity-list article {
+  border-color: #294047;
+}
+
+:root[data-theme="dark"] .community-composer-textarea,
+:root[data-theme="dark"] .community-toolbar input,
+:root[data-theme="dark"] .ai-composer textarea,
+:root[data-theme="dark"] .search-box input,
+:root[data-theme="dark"] .practice-search input {
+  color: #eef6f5;
+}
+
+:root[data-theme="dark"] .community-composer-textarea::placeholder,
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #7f9699;
+}
+
+:root[data-theme="dark"] .community-composer-close,
+:root[data-theme="dark"] .community-image-preview button,
+:root[data-theme="dark"] .profile-edit-card form>div:first-child button {
+  border-color: #2a4147;
+  background: #1a2e34;
+  color: #b4c5c7;
+}
+
+:root[data-theme="dark"] .alert-danger { border-color: #684043; background: #332426; color: #f0b0b0; }
+:root[data-theme="dark"] .alert-success { border-color: #356257; background: #17362f; color: #91dabb; }
+:root[data-theme="dark"] .alert-information { border-color: #345873; background: #19364a; color: #abd1e8; }
+
+/* Route-wide dark surface normalization.
+   These selectors intentionally follow the profile palette and override legacy route cards,
+   while the AI/practice/learning hero panels keep their own intentional contrast. */
+:root[data-theme="dark"] .learn-heading h1,
+:root[data-theme="dark"] .learn-kicker,
+:root[data-theme="dark"] .learn-library-heading h2,
+:root[data-theme="dark"] .learn-course-body h3,
+:root[data-theme="dark"] .learn-resource-info strong,
+:root[data-theme="dark"] .submission-row strong,
+:root[data-theme="dark"] .learn-submit-heading h3,
+:root[data-theme="dark"] .course-detail-copy h1,
+:root[data-theme="dark"] .course-topic-card>header h2,
+:root[data-theme="dark"] .material-detail-copy h1,
+:root[data-theme="dark"] .material-open-panel h2,
+:root[data-theme="dark"] .practice-section-heading h2,
+:root[data-theme="dark"] .practice-catalog-heading h2,
+:root[data-theme="dark"] .practice-test-content h3,
+:root[data-theme="dark"] .question-preview-card h2,
+:root[data-theme="dark"] .attempt-header h1,
+:root[data-theme="dark"] .result-summary h1,
+:root[data-theme="dark"] .flashcard-card h2,
+:root[data-theme="dark"] .ai-chat-empty h2,
+:root[data-theme="dark"] .ai-message-assistant>div,
+:root[data-theme="dark"] .community-composer-header h2,
+:root[data-theme="dark"] .community-composer-author strong,
+:root[data-theme="dark"] .community-post-card strong,
+:root[data-theme="dark"] .notification-panel-heading h2,
+:root[data-theme="dark"] .notification-list article>div strong {
+  color: #EDF6F5 !important;
+}
+
+:root[data-theme="dark"] .learn-context,
+:root[data-theme="dark"] .learn-course-body p,
+:root[data-theme="dark"] .learn-resource-info span,
+:root[data-theme="dark"] .submission-row>div span,
+:root[data-theme="dark"] .submission-row>div small,
+:root[data-theme="dark"] .learn-storage-note,
+:root[data-theme="dark"] .learn-submit-footer>span,
+:root[data-theme="dark"] .course-detail-copy p,
+:root[data-theme="dark"] .course-topic-card>header p,
+:root[data-theme="dark"] .topic-empty p,
+:root[data-theme="dark"] .material-detail-copy p,
+:root[data-theme="dark"] .material-description,
+:root[data-theme="dark"] .material-open-panel p:not(.learn-kicker),
+:root[data-theme="dark"] .practice-catalog-heading>div>p:last-child,
+:root[data-theme="dark"] .practice-test-content p,
+:root[data-theme="dark"] .question-preview-meta,
+:root[data-theme="dark"] .question-option-preview,
+:root[data-theme="dark"] .question-answer-hint,
+:root[data-theme="dark"] .attempt-header-status,
+:root[data-theme="dark"] .result-summary>div>p,
+:root[data-theme="dark"] .flashcard-session-top strong,
+:root[data-theme="dark"] .flashcard-front p,
+:root[data-theme="dark"] .community-composer-author small,
+:root[data-theme="dark"] .community-composer-footer>span,
+:root[data-theme="dark"] .community-composer-tools>span,
+:root[data-theme="dark"] .community-post-card>p,
+:root[data-theme="dark"] .community-post-card header>div span,
+:root[data-theme="dark"] .community-peer-list strong,
+:root[data-theme="dark"] .community-guidelines p,
+:root[data-theme="dark"] .notification-list article>div p,
+:root[data-theme="dark"] .notification-list time,
+:root[data-theme="dark"] .ai-chat-empty>p:not(.premium-eyebrow),
+:root[data-theme="dark"] .ai-composer-note,
+:root[data-theme="dark"] .ai-thinking {
+  color: #A7B7BA !important;
+}
+
+:root[data-theme="dark"] .learn-library,
+:root[data-theme="dark"] .learn-resources,
+:root[data-theme="dark"] .learn-submissions,
+:root[data-theme="dark"] .learn-submit-form,
+:root[data-theme="dark"] .learn-course-card,
+:root[data-theme="dark"] .learn-resource,
+:root[data-theme="dark"] .learn-resource-row,
+:root[data-theme="dark"] .learn-submission-row,
+:root[data-theme="dark"] .course-detail,
+:root[data-theme="dark"] .course-detail-heading,
+:root[data-theme="dark"] .course-topic-card,
+:root[data-theme="dark"] .material-detail,
+:root[data-theme="dark"] .material-open-panel,
+:root[data-theme="dark"] .practice-catalog,
+:root[data-theme="dark"] .practice-history,
+:root[data-theme="dark"] .practice-test-card,
+:root[data-theme="dark"] .practice-mode-card,
+:root[data-theme="dark"] .practice-streak-card,
+:root[data-theme="dark"] .practice-resume-card,
+:root[data-theme="dark"] .question-browser,
+:root[data-theme="dark"] .question-preview-card,
+:root[data-theme="dark"] .attempt-question-card,
+:root[data-theme="dark"] .attempt-answer-card,
+:root[data-theme="dark"] .attempt-shell,
+:root[data-theme="dark"] .result-summary,
+:root[data-theme="dark"] .result-breakdown,
+:root[data-theme="dark"] .flashcard-card,
+:root[data-theme="dark"] .flashcard-due-toggle,
+:root[data-theme="dark"] .ai-chat-card,
+:root[data-theme="dark"] .ai-suggestions button,
+:root[data-theme="dark"] .ai-composer,
+:root[data-theme="dark"] .ai-message-assistant>div,
+:root[data-theme="dark"] .community-post-card,
+:root[data-theme="dark"] .community-composer-sheet,
+:root[data-theme="dark"] .community-composer-tools,
+:root[data-theme="dark"] .community-panel,
+:root[data-theme="dark"] .community-guidelines,
+:root[data-theme="dark"] .community-toolbar .community-search,
+:root[data-theme="dark"] .community-toolbar .community-feed-tabs,
+:root[data-theme="dark"] .notification-panel,
+:root[data-theme="dark"] .notification-list article,
+:root[data-theme="dark"] .notification-list article.unread {
+  border-color: #294047 !important;
+  background: #14242B !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .learn-course-card,
+:root[data-theme="dark"] .learn-resource,
+:root[data-theme="dark"] .learn-submit-form,
+:root[data-theme="dark"] .course-topic-card,
+:root[data-theme="dark"] .material-detail,
+:root[data-theme="dark"] .material-open-panel,
+:root[data-theme="dark"] .practice-catalog,
+:root[data-theme="dark"] .practice-history,
+:root[data-theme="dark"] .practice-test-card,
+:root[data-theme="dark"] .practice-mode-card,
+:root[data-theme="dark"] .question-preview-card,
+:root[data-theme="dark"] .result-breakdown,
+:root[data-theme="dark"] .flashcard-card,
+:root[data-theme="dark"] .ai-suggestions button,
+:root[data-theme="dark"] .community-post-card,
+:root[data-theme="dark"] .notification-panel {
+  background: linear-gradient(145deg, #14242B, #132229) !important;
+}
+
+:root[data-theme="dark"] .learn-search,
+:root[data-theme="dark"] .learn-material-search,
+:root[data-theme="dark"] .learn-filter-row,
+:root[data-theme="dark"] .learn-resource-tabs,
+:root[data-theme="dark"] .community-feed-tabs,
+:root[data-theme="dark"] .community-feed-tabs button,
+:root[data-theme="dark"] .practice-search,
+:root[data-theme="dark"] .practice-filters select,
+:root[data-theme="dark"] .question-filter-grid select,
+:root[data-theme="dark"] .question-year-input,
+:root[data-theme="dark"] .field-input,
+:root[data-theme="dark"] .field-select,
+:root[data-theme="dark"] .field-textarea,
+:root[data-theme="dark"] .ai-composer textarea,
+:root[data-theme="dark"] .community-composer-textarea,
+:root[data-theme="dark"] .community-toolbar input,
+:root[data-theme="dark"] .community-comment-form input,
+:root[data-theme="dark"] .attempt-answer-card textarea,
+:root[data-theme="dark"] .flashcard-answer textarea {
+  border-color: #294047 !important;
+  background: #17282E !important;
+  color: #EDF6F5 !important;
+}
+
+:root[data-theme="dark"] .learn-search input,
+:root[data-theme="dark"] .learn-material-search input,
+:root[data-theme="dark"] .practice-search input,
+:root[data-theme="dark"] .community-toolbar input,
+:root[data-theme="dark"] .ai-composer textarea,
+:root[data-theme="dark"] .community-composer-textarea,
+:root[data-theme="dark"] .community-comment-form input {
+  color: #EDF6F5 !important;
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder { color: #7F9699 !important; }
+
+:root[data-theme="dark"] .learn-course-cover,
+:root[data-theme="dark"] .course-cover,
+:root[data-theme="dark"] .learn-resource-icon,
+:root[data-theme="dark"] .submission-file-icon,
+:root[data-theme="dark"] .course-detail-icon,
+:root[data-theme="dark"] .material-detail-icon,
+:root[data-theme="dark"] .material-open-art,
+:root[data-theme="dark"] .practice-test-icon,
+:root[data-theme="dark"] .practice-mode-icon,
+:root[data-theme="dark"] .practice-result-icon,
+:root[data-theme="dark"] .practice-streak-card>span,
+:root[data-theme="dark"] .flashcard-session-top,
+:root[data-theme="dark"] .ai-chat-mark,
+:root[data-theme="dark"] .community-panel-icon,
+:root[data-theme="dark"] .community-avatar,
+:root[data-theme="dark"] .notification-list-icon,
+:root[data-theme="dark"] .notification-link-icon {
+  border-color: #294047 !important;
+  background: #1A3538 !important;
+  color: #78CBC2 !important;
+}
+
+:root[data-theme="dark"] .learn-resource-tabs button,
+:root[data-theme="dark"] .community-feed-tabs button,
+:root[data-theme="dark"] .question-type-pill,
+:root[data-theme="dark"] .submission-status,
+:root[data-theme="dark"] .practice-result-status,
+:root[data-theme="dark"] .community-post-card footer button,
+:root[data-theme="dark"] .community-composer-tools button,
+:root[data-theme="dark"] .ai-status,
+:root[data-theme="dark"] .attempt-timer,
+:root[data-theme="dark"] .attempt-untimed {
+  border-color: #294047 !important;
+  background: #1A3538 !important;
+  color: #A6DAD2 !important;
+}
+
+:root[data-theme="dark"] .learn-resource-tabs button.active,
+:root[data-theme="dark"] .community-feed-tabs button.active,
+:root[data-theme="dark"] .submission-status.status-approved,
+:root[data-theme="dark"] .practice-result-status.graded {
+  background: #1B3A34 !important;
+  color: #8FD8C2 !important;
+}
+
+:root[data-theme="dark"] .learn-close-button,
+:root[data-theme="dark"] .community-composer-close,
+:root[data-theme="dark"] .course-back-link,
+:root[data-theme="dark"] .practice-back-link,
+:root[data-theme="dark"] .community-comment-form button,
+:root[data-theme="dark"] .attempt-exit {
+  border-color: #294047 !important;
+  background: #17282E !important;
+  color: #AEC3C5 !important;
+}
+
+:root[data-theme="dark"] .learn-action-message,
+:root[data-theme="dark"] .community-composer-error,
+:root[data-theme="dark"] .alert {
+  border-color: #294047 !important;
+}

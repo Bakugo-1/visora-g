@@ -129,24 +129,48 @@ export default function LearnPage() {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const selectedFile = formData.get("file");
+    const pdfFile = selectedFile instanceof File && selectedFile.size > 0 ? selectedFile : null;
     const input: SubmitLearningMaterialInput = {
       title: String(formData.get("title") ?? ""),
       description: String(formData.get("description") ?? ""),
-      type: String(formData.get("type") ?? "LINK") as LearningMaterialType,
-      url: String(formData.get("url") ?? ""),
+      type: (pdfFile ? "PDF" : String(formData.get("type") ?? "LINK")) as LearningMaterialType,
+      url: String(formData.get("url") ?? "").trim() || undefined,
       courseId: String(formData.get("courseId") ?? "") || undefined,
     };
+    if (pdfFile && input.url) {
+      setActionError("Choose a PDF upload or a resource link, not both.");
+      return;
+    }
+    if (pdfFile && (pdfFile.type !== "application/pdf" || pdfFile.size > 20 * 1024 * 1024)) {
+      setActionError("Choose a valid PDF file smaller than 20 MB.");
+      return;
+    }
+    if (!pdfFile && !input.url) {
+      setActionError("Attach a PDF or enter a resource link.");
+      return;
+    }
     setUploading(true);
     setActionError("");
     setActionMessage("");
     try {
       const token = await getToken();
       if (!token) throw new Error("Your session could not be verified. Please sign in again.");
-      const response = await fetch(`${apiUrl}/learning/materials`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify(input),
-      });
+      let requestBody: BodyInit;
+      const headers: Record<string, string> = { Authorization: `Bearer ${token}` };
+      if (pdfFile) {
+        const upload = new FormData();
+        upload.set("title", input.title);
+        upload.set("description", input.description ?? "");
+        upload.set("type", "PDF");
+        if (input.courseId) upload.set("courseId", input.courseId);
+        upload.set("file", pdfFile);
+        requestBody = upload;
+      } else {
+        headers["Content-Type"] = "application/json";
+        requestBody = JSON.stringify(input);
+      }
+      const response = await fetch(`${apiUrl}/learning/materials`, { method: "POST", headers, body: requestBody });
       if (!response.ok) {
         const result = await response.json().catch(() => ({})) as { message?: string | string[] };
         throw new Error(Array.isArray(result.message) ? result.message.join(" ") : result.message ?? "We couldn’t submit this resource.");
@@ -213,10 +237,11 @@ export default function LearnPage() {
                 {uploadOpen ? (
                   <form className="learn-submit-form" onSubmit={(event) => void submitResource(event)}>
                     <div className="learn-submit-heading"><div><p className="learn-kicker">CONTRIBUTE TO YOUR LIBRARY</p><h3>Share a study resource</h3></div><button type="button" className="learn-close-button" aria-label="Close resource form" onClick={() => setUploadOpen(false)}><X size={17} /></button></div>
-                    <p className="learn-storage-note">Submit a publicly reachable resource link. New materials stay pending until reviewed; direct file uploads will be enabled with storage setup.</p>
+                    <p className="learn-storage-note">Attach a PDF or share a public resource link. Submissions are reviewed before appearing in the library.</p>
                     <div className="learn-submit-grid">
                       <label className="field"><span className="field-label">Resource title</span><input className="field-input" name="title" maxLength={180} required placeholder="e.g. Visual pathway lecture notes" /></label>
-                      <label className="field"><span className="field-label">Resource URL</span><input className="field-input" type="url" name="url" required placeholder="https://…" /></label>
+                      <label className="field"><span className="field-label">PDF file <span style={{ fontWeight: 500, color: "var(--muted)" }}>(optional, max 20 MB)</span></span><input className="field-input" type="file" name="file" accept="application/pdf,.pdf" /></label>
+                      <label className="field"><span className="field-label">Resource URL <span style={{ fontWeight: 500, color: "var(--muted)" }}>(optional if attaching a PDF)</span></span><input className="field-input" type="url" name="url" placeholder="https://…" /></label>
                       <label className="field"><span className="field-label">Material type</span><select className="field-select" name="type" defaultValue="LINK"><option value="LINK">Link</option><option value="PDF">PDF</option><option value="DOCUMENT">Document</option><option value="PRESENTATION">Presentation</option><option value="VIDEO">Video</option><option value="IMAGE">Image</option><option value="OTHER">Other</option></select></label>
                       <label className="field"><span className="field-label">Course (optional)</span><select className="field-select" name="courseId" defaultValue=""><option value="">Programme-wide</option>{data.courses.map((course) => <option key={course.id} value={course.id}>{course.code} · {course.title}</option>)}</select></label>
                       <label className="field learn-submit-description"><span className="field-label">Description (optional)</span><textarea className="field-textarea" name="description" maxLength={1500} placeholder="What should other students know about this resource?" /></label>

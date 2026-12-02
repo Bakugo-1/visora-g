@@ -5,9 +5,9 @@ export default function LoginPage() {
   return (
     <main style={{ minHeight: "100vh", display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(440px, 1fr)", background: "white" }}>
       <section style={{ padding: "28px 42px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-        <Link href="/" className="wordmark" style={{ textDecoration: "none" }}><span className="mark">V</span><span>Visora</span></Link>
+        <Link href="/" className="wordmark" style={{ textDecoration: "none" }}><img className="app-logo-mark" src="/assets/images/visora.png" alt="" /><span>Visora</span></Link>
         <div style={{ width: "min(440px, 100%)", margin: "auto", padding: "32px 0" }}>
-          <SignIn forceRedirectUrl="/onboarding" signUpUrl="/register" />
+          <SignIn forceRedirectUrl="/auth/continue" signUpUrl="/register" />
         </div>
         <span style={{ color: "var(--muted)", fontSize: 12 }}>© 2026 Visora</span>
       </section>

@@ -1,0 +1,119 @@
+/* Home-page dark theme — matching the profile card palette and contrast. */
+:root[data-theme="dark"] .simple-dashboard-header h1,
+:root[data-theme="dark"] .simple-stat-card strong,
+:root[data-theme="dark"] .simple-section-heading h2,
+:root[data-theme="dark"] .simple-courses-section .simple-section-heading h2,
+:root[data-theme="dark"] .simple-materials .simple-section-heading h2,
+:root[data-theme="dark"] .simple-course-info strong,
+:root[data-theme="dark"] .simple-resource-info strong,
+:root[data-theme="dark"] .simple-practice-card .simple-mini-heading h2,
+:root[data-theme="dark"] .simple-ai-card h2,
+:root[data-theme="dark"] .simple-announcement-card strong,
+:root[data-theme="dark"] .simple-notification-link strong {
+  color: #EDF6F5;
+}
+
+:root[data-theme="dark"] .simple-dashboard-date,
+:root[data-theme="dark"] .simple-dashboard-context,
+:root[data-theme="dark"] .context-separator,
+:root[data-theme="dark"] .simple-stat-card>div>span,
+:root[data-theme="dark"] .simple-course-info>span,
+:root[data-theme="dark"] .simple-resource-info span,
+:root[data-theme="dark"] .simple-resource-row time,
+:root[data-theme="dark"] .simple-inline-empty,
+:root[data-theme="dark"] .simple-practice-card>p,
+:root[data-theme="dark"] .simple-practice-foot,
+:root[data-theme="dark"] .simple-notification-link small,
+:root[data-theme="dark"] .simple-empty-state p {
+  color: #A7B7BA;
+}
+
+:root[data-theme="dark"] .simple-section-label,
+:root[data-theme="dark"] .simple-courses-section .simple-section-label,
+:root[data-theme="dark"] .simple-materials .simple-section-label,
+:root[data-theme="dark"] .simple-section-heading>a,
+:root[data-theme="dark"] .simple-courses-section .simple-section-heading>a,
+:root[data-theme="dark"] .simple-materials .simple-section-heading>a,
+:root[data-theme="dark"] .simple-practice-foot>span:first-child {
+  color: #79CBC2;
+}
+
+:root[data-theme="dark"] .simple-stat-card,
+:root[data-theme="dark"] .simple-course-list,
+:root[data-theme="dark"] .simple-course-row,
+:root[data-theme="dark"] .simple-resource-list,
+:root[data-theme="dark"] .simple-resource-row,
+:root[data-theme="dark"] .simple-practice-card,
+:root[data-theme="dark"] .simple-announcement-card,
+:root[data-theme="dark"] .simple-notification-link,
+:root[data-theme="dark"] .simple-onboarding-card,
+:root[data-theme="dark"] .simple-empty-state {
+  border-color: #294047;
+  background: #14242B;
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .simple-stat-card,
+:root[data-theme="dark"] .simple-practice-card,
+:root[data-theme="dark"] .simple-announcement-card,
+:root[data-theme="dark"] .simple-notification-link,
+:root[data-theme="dark"] .simple-onboarding-card {
+  color: #EDF6F5;
+}
+
+:root[data-theme="dark"] .simple-course-list,
+:root[data-theme="dark"] .simple-resource-list { background: transparent; }
+:root[data-theme="dark"] .simple-course-row { background: #14242B; }
+:root[data-theme="dark"] .simple-course-row:hover { background: #192D33; }
+:root[data-theme="dark"] .simple-course-row:last-child,
+:root[data-theme="dark"] .simple-resource-row:last-child,
+:root[data-theme="dark"] .simple-practice-foot,
+:root[data-theme="dark"] .simple-announcement-card article,
+:root[data-theme="dark"] .simple-resource-list { border-color: #294047; }
+
+:root[data-theme="dark"] .simple-course-code,
+:root[data-theme="dark"] .simple-resource-icon,
+:root[data-theme="dark"] .simple-mini-icon,
+:root[data-theme="dark"] .simple-stat-icon,
+:root[data-theme="dark"] .simple-course-arrow,
+:root[data-theme="dark"] .simple-notification-link .notification-link-icon {
+  border-color: #294047;
+  background: #1A3538;
+  color: #78CBC2;
+}
+
+:root[data-theme="dark"] .stat-icon-teal,
+:root[data-theme="dark"] .stat-icon-blue,
+:root[data-theme="dark"] .stat-icon-amber {
+  background: #1A3538;
+}
+:root[data-theme="dark"] .stat-icon-teal { color: #78CBC2; }
+:root[data-theme="dark"] .stat-icon-blue { color: #91B9D7; }
+:root[data-theme="dark"] .stat-icon-amber { color: #DDC17E; }
+
+:root[data-theme="dark"] .simple-ai-card {
+  border: 1px solid #2E4A50;
+  background: radial-gradient(circle at 92% 8%, rgba(109, 198, 187, .16), transparent 28%), linear-gradient(145deg, #17343B, #123138 72%, #153D3F);
+  box-shadow: none;
+}
+:root[data-theme="dark"] .simple-ai-card p { color: #C3D4D4; }
+:root[data-theme="dark"] .simple-ai-card .simple-section-label { color: #A0DDD5; }
+:root[data-theme="dark"] .simple-ai-icon { border: 1px solid #3A555A; background: rgba(151, 215, 205, .10); color: #A8DDD5; }
+
+:root[data-theme="dark"] .simple-empty-state strong { color: #EDF6F5; }
+:root[data-theme="dark"] .simple-empty-state > svg { color: #78CBC2; }
+
+:root[data-theme="dark"] .simple-dashboard-error,
+:root[data-theme="dark"] .simple-onboarding-card {
+  border-color: #294047;
+}
+
+@media (max-width: 900px) {
+  :root[data-theme="dark"] .simple-dashboard-aside { gap: 12px; }
+}
+
+@media (max-width: 560px) {
+  :root[data-theme="dark"] .simple-stat-card { background: #14242B; }
+  :root[data-theme="dark"] .simple-course-row,
+  :root[data-theme="dark"] .simple-resource-row { min-height: 70px; }
+}

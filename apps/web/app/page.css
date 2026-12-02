@@ -5,6 +5,17 @@
 .landing-wordmark { display:inline-flex; align-items:center; gap:8px; width:fit-content; color:#17242B; font-size:22px; font-weight:850; letter-spacing:-.04em; text-decoration:none; }
 .landing-wordmark span:last-child { color:#17242B; }
 .landing-mark { width:34px; height:34px; display:grid; place-items:center; border:0; border-radius:11px; background:#087E8B; color:#fff; font-size:15px; font-weight:850; }
+.landing-mark img,
+.landing-wordmark .landing-mark img {
+  width: 34px;
+  height: 34px;
+  display: block;
+  object-fit: contain;
+}
+.landing-mark {
+  background: transparent;
+  box-shadow: none;
+}
 .landing-nav { display:flex; align-items:center; gap:34px; }
 .landing-nav a { position:relative; padding:29px 0 27px; color:#65777F; font-size:13px; font-weight:750; text-decoration:none; transition:color .2s ease; }
 .landing-nav a::after { content:""; position:absolute; left:0; right:100%; bottom:18px; height:2px; border-radius:2px; background:#087E8B; transition:right .2s ease; }
@@ -60,7 +71,9 @@
 .community-section { padding:96px 0; background:#F3F8F8; }.community-grid { display:grid; grid-template-columns:.9fr 1.1fr; align-items:center; gap:70px; }.community-copy h2 { max-width:520px; margin:12px 0 16px; font-size:48px; line-height:1.06; letter-spacing:-.052em; }.community-copy>p { max-width:470px; color:#777384; line-height:1.7; }.community-actions { display:flex; gap:10px; margin-top:26px; }.community-visual { position:relative; height:390px; }.community-card { position:absolute; width:260px; display:flex; align-items:center; gap:12px; border:1px solid #e2dde8; border-radius:14px; background:rgba(255,255,255,.94); padding:12px; box-shadow:0 18px 42px rgba(58,43,75,.10); }.community-card>span { width:42px; height:42px; display:grid; place-items:center; border-radius:50%; background:#282332; color:#fff; font-size:10px; font-weight:850; }.community-card p { margin:0; }.community-card b,.community-card small { display:block; }.community-card b { font-size:12px; }.community-card small { margin-top:3px; color:#96919e; font-size:9px; }.card-a { left:18px; top:44px; transform:rotate(-3deg); }.card-b { right:0; top:128px; transform:rotate(3deg); }.card-c { left:90px; bottom:20px; }.community-spark { position:absolute; right:50px; top:30px; color:#087E8B; font-size:58px; }
 
 .final-cta { padding:46px 0; }.final-cta-inner { min-height:310px; display:grid; grid-template-columns:1.25fr .75fr; align-items:center; border-radius:24px; background:#123145; color:#fff; padding:54px 64px; }.final-cta h2 { margin:12px 0 0; font-size:52px; line-height:1.04; letter-spacing:-.055em; }.final-cta .section-eyebrow { color:#A5D7D7; }.final-cta-inner>div:last-child { max-width:360px; }.final-cta-inner>div:last-child p { color:#C8D7DB; line-height:1.7; }.landing-button-light { background:#fff; color:#123145; }.landing-button-light svg { color:#087E8B; }
-.landing-footer { min-height:190px; background:#fff; }.landing-footer-inner { display:grid; grid-template-columns:1.2fr 1fr 1fr; align-items:start; padding:52px 0; }.landing-footer-inner>div:first-child p { max-width:290px; margin:12px 0 0; color:#888493; font-size:12px; }.landing-footer-inner nav { display:grid; grid-template-columns:1fr 1fr; gap:12px; }.landing-footer-inner nav a { color:#696576; font-size:12px; text-decoration:none; }.footer-meta { display:flex; justify-content:flex-end; gap:16px; color:#9995a1; font-size:11px; }.footer-meta a { color:#9995a1; text-decoration:none; }
+.landing-footer { min-height:190px; background:#fff; }.landing-footer-inner { display:grid; grid-template-columns:1.2fr 1fr 1fr; align-items:start; padding:52px 0; }.landing-footer-inner>div:first-child p { max-width:290px; margin:12px 0 0; color:#888493; font-size:12px; line-height:1.7; }
+.landing-footer-inner nav { display:grid; grid-template-columns:1fr 1fr; gap:12px; }.landing-footer-inner nav a { color:#696576; font-size:12px; text-decoration:none; }
+.footer-meta { display:flex; justify-content:flex-end; gap:16px; color:#9995a1; font-size:11px; }.footer-meta a { color:#9995a1; text-decoration:none; }
 
 @media(max-width:900px) {
   .landing-header-inner { grid-template-columns:1fr auto; }.landing-nav { display:none; }

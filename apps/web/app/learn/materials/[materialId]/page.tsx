@@ -82,10 +82,10 @@ export default function LearningMaterialPage() {
           {material.description ? <p className="material-description">{material.description}</p> : null}
           <section className="material-open-panel">
             <div className="material-open-art"><FileText size={38} strokeWidth={1.4} /></div>
-            <div><p className="learn-kicker">RESOURCE</p><h2>{material.externalUrl ? "Ready to open" : "Resource preview unavailable"}</h2><p>{material.externalUrl ? "This resource is hosted externally. Open it in a new tab to view the original material." : "This item does not have a public resource link yet. File storage is not configured for this workspace."}</p></div>
-            {material.externalUrl ? <a className="button button-primary" href={material.externalUrl} target="_blank" rel="noopener noreferrer">Open resource <ExternalLink size={15} /></a> : null}
+            <div><p className="learn-kicker">RESOURCE</p><h2>{material.fileUrl || material.externalUrl ? "Ready to open" : "Resource preview unavailable"}</h2><p>{material.fileUrl ? `This PDF is available${material.originalName ? ` as ${material.originalName}` : ""}.` : material.externalUrl ? "This resource is hosted externally. Open it in a new tab to view the original material." : "This resource has no attached file or public link."}</p></div>
+            {material.fileUrl ? <a className="button button-primary" href={material.fileUrl} target="_blank" rel="noopener noreferrer">Open PDF <ExternalLink size={15} /></a> : material.externalUrl ? <a className="button button-primary" href={material.externalUrl} target="_blank" rel="noopener noreferrer">Open resource <ExternalLink size={15} /></a> : null}
           </section>
-          <footer className="material-detail-footer"><span><CalendarDays size={14} /> Added {new Intl.DateTimeFormat(undefined, { month: "long", day: "numeric", year: "numeric" }).format(new Date(material.createdAt))}</span>{material.externalUrl ? <a href={material.externalUrl} target="_blank" rel="noopener noreferrer">Open link <ArrowUpRight size={14} /></a> : null}</footer>
+          <footer className="material-detail-footer"><span><CalendarDays size={14} /> Added {new Intl.DateTimeFormat(undefined, { month: "long", day: "numeric", year: "numeric" }).format(new Date(material.createdAt))}</span>{material.fileUrl ? <a href={material.fileUrl} target="_blank" rel="noopener noreferrer">Open PDF <ArrowUpRight size={14} /></a> : material.externalUrl ? <a href={material.externalUrl} target="_blank" rel="noopener noreferrer">Open link <ArrowUpRight size={14} /></a> : null}</footer>
         </article>
       ) : null}
     </AppShell>

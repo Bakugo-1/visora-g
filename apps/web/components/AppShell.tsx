@@ -2,7 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Bell, BookOpen, BrainCircuit, House, Search, UsersRound, ClipboardCheck, UserRound } from "lucide-react";
 import ProfileLink from "./ProfileLink";
+import ThemeToggle from "./ThemeToggle";
 import "./AppShell.css";
+import "./AppShell-tablet.css";
 
 const navigation = [
   { label: "Home", href: "/home", icon: House },
@@ -20,7 +22,7 @@ export default function AppShell({ children, active }: { children: ReactNode; ac
         <div className="app-brand">
           <div className="app-brand-heading">
             <Link href="/home" className="wordmark" aria-label="Visora home">
-              <span className="mark">V</span><span>Visora</span>
+              <img className="app-logo-mark" src="/assets/images/visora.png" alt="" /><span>Visora</span>
             </Link>
             <span className="app-brand-badge">STUDENT</span>
           </div>
@@ -51,6 +53,7 @@ export default function AppShell({ children, active }: { children: ReactNode; ac
             <kbd>Ctrl K</kbd>
           </button>
           <div className="topbar-actions">
+            <ThemeToggle />
             <Link className="icon-button" href="/notifications" aria-label="Notifications" prefetch={true}>
               <Bell size={20} strokeWidth={1.8} aria-hidden="true" />
             </Link>

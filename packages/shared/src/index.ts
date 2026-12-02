@@ -80,6 +80,8 @@ export interface LearningCourseDetail {
 
 export interface LearningMaterialDetail extends LearningMaterialSummary {
   externalUrl: string | null;
+  fileUrl: string | null;
+  originalName: string | null;
   course: { code: string; title: string } | null;
   topic: { id: string; title: string; courseId: string } | null;
 }
@@ -88,7 +90,7 @@ export interface SubmitLearningMaterialInput {
   title: string;
   description?: string;
   type: LearningMaterialType;
-  url: string;
+  url?: string;
   courseId?: string;
   topicId?: string;
 }
@@ -236,7 +238,7 @@ export interface CommunityPost {
   content: string;
   createdAt: string;
   author: CommunityAuthorSummary;
-  media: Array<{ id: string; fileKey: string; mimeType: string }>;
+  media: Array<{ id: string; url: string; mimeType: string }>;
   likeCount: number;
   commentCount: number;
   savedCount: number;

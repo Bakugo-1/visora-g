@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, Check, ClipboardCheck, Sparkles, UsersRound } from "lucide-react";
+import { LandingAuthLink } from "../components/LandingAuthLink";
 import "./page.css";
 
 const landingIcons = {
@@ -24,7 +25,7 @@ export default function HomePage() {
       <header className="landing-header">
         <div className="landing-container landing-header-inner">
           <Link className="landing-wordmark" href="/" aria-label="Visora home">
-            <span className="landing-mark">V</span>
+            <span className="landing-mark"><img src="/assets/images/visora.png" alt="" /></span>
             <span>Visora</span>
           </Link>
           <nav className="landing-nav" aria-label="Primary navigation">
@@ -33,8 +34,8 @@ export default function HomePage() {
             <a href="#community">Community</a>
           </nav>
           <div className="landing-actions">
-            <Link className="landing-button landing-button-outline" href="/login">Sign in</Link>
-            <Link className="landing-button landing-button-primary" href="/register">Register <Icon type="arrow" /></Link>
+            <LandingAuthLink className="landing-button landing-button-outline" signedOutHref="/login" hideWhenSignedIn>Sign in</LandingAuthLink>
+            <LandingAuthLink className="landing-button landing-button-primary" signedOutHref="/register" signedInLabel={<>Continue <Icon type="arrow" /></>}>Register <Icon type="arrow" /></LandingAuthLink>
           </div>
         </div>
       </header>
@@ -49,7 +50,7 @@ export default function HomePage() {
               <h1>Connect, Learn<br />and <span>Grow</span> with Visora</h1>
               <p className="hero-lead">A clearer way to find course resources, prepare for exams and learn alongside students across your university.</p>
               <div className="landing-hero-actions">
-                <Link className="landing-button landing-button-primary" href="/register">Start learning <Icon type="arrow" /></Link>
+                <LandingAuthLink className="landing-button landing-button-primary" signedOutHref="/register" signedInLabel={<>Go to my dashboard <Icon type="arrow" /></>}>Start learning <Icon type="arrow" /></LandingAuthLink>
                 <a className="landing-button landing-button-outline" href="#platform">Explore Visora</a>
               </div>
               <div className="hero-proof">
@@ -119,7 +120,7 @@ export default function HomePage() {
                 <li><Icon type="check" /> Clearly organised course materials</li>
                 <li><Icon type="check" /> Practical exam preparation</li>
               </ul>
-              <Link className="landing-button landing-button-primary" href="/register">Explore the experience <Icon type="arrow" /></Link>
+              <LandingAuthLink className="landing-button landing-button-primary" signedOutHref="/register" signedInLabel={<>Continue learning <Icon type="arrow" /></>}>Explore the experience <Icon type="arrow" /></LandingAuthLink>
             </div>
 
             <div className="product-window">
@@ -153,7 +154,7 @@ export default function HomePage() {
               <span className="section-eyebrow">Learn together</span>
               <h2>Knowledge feels lighter when it is shared.</h2>
               <p>Ask questions, exchange resources and follow conversations that help you understand more.</p>
-              <div className="community-actions"><Link className="landing-button landing-button-primary" href="/register">Join Visora <Icon type="arrow" /></Link><Link className="landing-button landing-button-outline" href="/login">Learn more</Link></div>
+              <div className="community-actions"><LandingAuthLink className="landing-button landing-button-primary" signedOutHref="/register" signedInHref="/community" signedInLabel={<>Open community <Icon type="arrow" /></>}>Join Visora <Icon type="arrow" /></LandingAuthLink><LandingAuthLink className="landing-button landing-button-outline" signedOutHref="/login" signedInHref="/community" signedInLabel="Learn more">Learn more</LandingAuthLink></div>
             </div>
             <div className="community-visual" aria-hidden="true"><div className="community-card card-a"><span>AM</span><p><b>Visual Optics</b><small>Shared a study note</small></p></div><div className="community-card card-b"><span>IO</span><p><b>Clinical Optics</b><small>Started a discussion</small></p></div><div className="community-card card-c"><span>UE</span><p><b>Ocular Anatomy</b><small>Saved a resource</small></p></div><Sparkles className="community-spark" size={58} strokeWidth={1.5} /></div>
           </div>
@@ -162,14 +163,14 @@ export default function HomePage() {
         <section className="final-cta">
           <div className="landing-container final-cta-inner">
             <div><span className="section-eyebrow">Start with Visora</span><h2>Make your next study<br />session feel clearer.</h2></div>
-            <div><p>Create your academic space and bring everything you need into one place.</p><Link className="landing-button landing-button-light" href="/register">Get started <Icon type="arrow" /></Link></div>
+            <div><p>Create your academic space and bring everything you need into one place.</p><LandingAuthLink className="landing-button landing-button-light" signedOutHref="/register" signedInLabel={<>Continue to Visora <Icon type="arrow" /></>}>Get started <Icon type="arrow" /></LandingAuthLink></div>
           </div>
         </section>
       </main>
 
       <footer className="landing-footer">
         <div className="landing-container landing-footer-inner">
-          <div><Link className="landing-wordmark" href="/"><span className="landing-mark">V</span><span>Visora</span></Link><p>Learning, preparation and community for university students.</p></div>
+          <div><Link className="landing-wordmark" href="/"><span className="landing-mark"><img src="/assets/images/visora.png" alt="" /></span><span>Visora</span></Link><p>Learning, preparation and community for university students.</p></div>
           <nav aria-label="Footer navigation"><Link href="#platform">Platform</Link><Link href="#how-it-works">How it works</Link><Link href="#community">Community</Link><Link href="/login">Sign in</Link></nav>
           <div className="footer-meta"><span>© 2026 Visora</span><a href="#">Privacy</a><a href="#">Terms</a></div>
         </div>

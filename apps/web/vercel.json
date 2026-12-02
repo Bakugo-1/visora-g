@@ -1,0 +1,4 @@
+{
+  "installCommand": "pnpm install --filter @visora/web... --frozen-lockfile",
+  "buildCommand": "pnpm build"
+}

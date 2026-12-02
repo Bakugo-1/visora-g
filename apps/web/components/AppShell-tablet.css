@@ -1,0 +1,156 @@
+/* Simplified bottom navigation for tablet and mobile widths. */
+@media (max-width: 900px) {
+  .app-shell.app-shell {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+
+  .app-shell .app-sidebar {
+    height: calc(68px + env(safe-area-inset-bottom));
+    min-height: 0;
+    display: block;
+    padding: 5px 8px calc(5px + env(safe-area-inset-bottom));
+    border-top: 1px solid #dde8e8;
+    border-right: 0;
+    background: rgba(255, 255, 255, .98);
+    box-shadow: 0 -5px 18px rgba(18, 49, 69, .06);
+    backdrop-filter: blur(18px);
+  }
+
+  .app-shell .app-sidebar .app-brand {
+    display: none;
+  }
+
+  .app-shell .app-sidebar .app-nav,
+  .app-shell .app-sidebar .app-nav-primary {
+    height: 100%;
+  }
+
+  .app-shell .app-sidebar .app-nav {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+  }
+
+  .app-shell .app-sidebar .app-nav-primary {
+    display: contents;
+  }
+
+  .app-shell .app-sidebar .app-nav a {
+    height: 58px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    padding: 3px 2px;
+    color: #7a8b8f;
+    box-shadow: none;
+    font-size: 8.5px;
+    font-weight: 700;
+  }
+
+  .app-shell .app-sidebar .app-nav a:hover {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .app-shell .app-sidebar .app-nav a.active {
+    border: 0;
+    background: #edf7f4;
+    color: #087E8B;
+    box-shadow: none;
+  }
+
+  .app-shell .app-sidebar .nav-icon-wrap {
+    width: 29px;
+    height: 29px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #7a8b8f;
+    box-shadow: none;
+  }
+
+  .app-shell .app-sidebar .app-nav a.active .nav-icon-wrap {
+    border: 0;
+    background: #dfeeea;
+    color: #087E8B;
+    box-shadow: none;
+  }
+
+  .app-shell .app-sidebar .app-nav a.active .nav-icon-wrap svg,
+  .app-shell .app-sidebar .app-nav a:hover .nav-icon-wrap svg {
+    color: inherit;
+  }
+
+  .app-shell .app-sidebar .app-nav a>span:last-child {
+    max-width: 58px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :root[data-theme="dark"] .app-shell .app-sidebar {
+    border-top-color: #294047;
+    background: rgba(11, 21, 26, .98);
+    box-shadow: 0 -5px 18px rgba(0, 0, 0, .18);
+  }
+
+  :root[data-theme="dark"] .app-shell .app-sidebar .app-nav a {
+    color: #9FB1B4;
+  }
+
+  :root[data-theme="dark"] .app-shell .app-sidebar .app-nav a.active {
+    background: #173137;
+    color: #9DDED4;
+  }
+
+  :root[data-theme="dark"] .app-shell .app-sidebar .nav-icon-wrap {
+    background: transparent;
+    color: #91A5A8;
+  }
+
+  :root[data-theme="dark"] .app-shell .app-sidebar .app-nav a.active .nav-icon-wrap {
+    background: #244448;
+    color: #9DDED4;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell.app-shell {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .app-shell .app-sidebar {
+    height: calc(64px + env(safe-area-inset-bottom));
+    padding-inline: 3px;
+  }
+
+  .app-shell .app-sidebar .app-nav {
+    gap: 1px;
+  }
+
+  .app-shell .app-sidebar .app-nav a {
+    height: 54px;
+    gap: 2px;
+    padding-inline: 1px;
+    font-size: 7.5px;
+  }
+
+  .app-shell .app-sidebar .nav-icon-wrap {
+    width: 27px;
+    height: 27px;
+  }
+
+  .app-shell .app-sidebar .app-nav a>span:last-child {
+    max-width: 54px;
+  }
+}

@@ -2,10 +2,11 @@ import { BadRequestException, Injectable, NotFoundException } from "@nestjs/comm
 import type { SubmitLearningMaterialInput } from "@visora/shared";
 import { EnrollmentStatus, MaterialStatus, MaterialType } from "@prisma/client";
 import { PrismaService } from "../../common/prisma.service";
+import { MaterialStorageService, type UploadedPdf } from "../../common/material-storage.service";
 
 @Injectable()
 export class LearningService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService, private readonly materialStorage: MaterialStorageService) {}
 
   private async loadContext(clerkUserId: string) {
     const user = await this.prisma.user.findUnique({
@@ -276,6 +277,8 @@ export class LearningService {
         type: true,
         createdAt: true,
         externalUrl: true,
+        fileKey: true,
+        originalName: true,
         courseId: true,
         topicId: true,
         course: { select: { code: true, title: true } },
@@ -305,8 +308,12 @@ export class LearningService {
       where: { userId_materialId: { userId: context.user.id, materialId } },
       select: { materialId: true },
     });
+    const fileUrl = material.fileKey
+      ? await this.materialStorage.createReadUrl(material.fileKey, material.originalName)
+      : null;
     return {
       ...material,
+      fileUrl,
       courseCode: material.course?.code ?? null,
       courseTitle: material.course?.title ?? null,
       topicTitle: material.topic?.title ?? null,
@@ -422,7 +429,7 @@ export class LearningService {
     return this.getSubmissionsForStudent(user.id);
   }
 
-  async submitMaterial(clerkUserId: string, input: SubmitLearningMaterialInput) {
+  async submitMaterial(clerkUserId: string, input: SubmitLearningMaterialInput, file?: UploadedPdf) {
     const { user, enrollment, semester } = await this.requireEnrollment(clerkUserId);
     const title = typeof input.title === "string" ? input.title.trim() : "";
     const description = typeof input.description === "string" ? input.description.trim() : "";
@@ -433,16 +440,24 @@ export class LearningService {
     if (!title || title.length > 180) throw new BadRequestException("Title is required and must be 180 characters or fewer");
     if (description.length > 1500) throw new BadRequestException("Description must be 1,500 characters or fewer");
     if (!type) throw new BadRequestException("Choose a supported material type");
-    if (typeof input.url !== "string") throw new BadRequestException("A public resource URL is required");
-
-    let externalUrl: URL;
-    try {
-      externalUrl = new URL(input.url.trim());
-    } catch {
-      throw new BadRequestException("Enter a valid resource URL");
+    if (file && input.url?.trim()) throw new BadRequestException("Attach a PDF or enter a resource link, not both");
+    if (file && type !== MaterialType.PDF) throw new BadRequestException("Direct file uploads are supported for PDF materials only");
+    if (file && (file.mimetype !== "application/pdf" || file.buffer.subarray(0, 5).toString("ascii") !== "%PDF-")) {
+      throw new BadRequestException("The selected file is not a valid PDF");
     }
-    if (!["http:", "https:"].includes(externalUrl.protocol) || externalUrl.username || externalUrl.password) {
-      throw new BadRequestException("Resource URLs must use HTTP or HTTPS and cannot contain credentials");
+    if (file && (!file.size || file.size > 20 * 1024 * 1024)) throw new BadRequestException("PDF files must be smaller than 20 MB");
+    if (!file && typeof input.url !== "string") throw new BadRequestException("Attach a PDF or enter a public resource URL");
+
+    let externalUrl: URL | null = null;
+    if (input.url?.trim()) {
+      try {
+        externalUrl = new URL(input.url.trim());
+      } catch {
+        throw new BadRequestException("Enter a valid resource URL");
+      }
+      if (!["http:", "https:"].includes(externalUrl.protocol) || externalUrl.username || externalUrl.password) {
+        throw new BadRequestException("Resource URLs must use HTTP or HTTPS and cannot contain credentials");
+      }
     }
     if (topicId && !courseId) throw new BadRequestException("Choose a course before selecting a topic");
 
@@ -466,21 +481,31 @@ export class LearningService {
       if (!topic) throw new BadRequestException("Choose a topic from the selected course");
     }
 
-    return this.prisma.learningMaterial.create({
-      data: {
-        title,
-        description: description || null,
-        type,
-        status: MaterialStatus.PENDING_REVIEW,
-        uploaderId: user.id,
-        universityId: enrollment.universityId,
-        programId: enrollment.programId,
-        courseId,
-        topicId,
-        externalUrl: externalUrl.href,
-      },
-      select: { id: true, title: true, type: true, status: true, createdAt: true },
-    });
+    const storedFile = file ? await this.materialStorage.uploadPdf(file) : null;
+    try {
+      return await this.prisma.learningMaterial.create({
+        data: {
+          title,
+          description: description || null,
+          type,
+          status: MaterialStatus.PENDING_REVIEW,
+          uploaderId: user.id,
+          universityId: enrollment.universityId,
+          programId: enrollment.programId,
+          courseId,
+          topicId,
+          externalUrl: externalUrl?.href ?? null,
+          fileKey: storedFile?.key ?? null,
+          originalName: storedFile?.originalName ?? null,
+          mimeType: file ? "application/pdf" : null,
+          fileSize: file ? BigInt(file.size) : null,
+        },
+        select: { id: true, title: true, type: true, status: true, createdAt: true },
+      });
+    } catch (error) {
+      if (storedFile) await this.materialStorage.delete(storedFile.key).catch(() => undefined);
+      throw error;
+    }
   }
 
   private async getRecentForStudent(

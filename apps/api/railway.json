@@ -1,0 +1,23 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "builder": "RAILPACK",
+    "buildCommand": "pnpm db:generate && pnpm --filter @visora/api build",
+    "watchPatterns": [
+      "/apps/api/**",
+      "/packages/shared/**",
+      "/prisma/**",
+      "/package.json",
+      "/pnpm-lock.yaml",
+      "/pnpm-workspace.yaml"
+    ]
+  },
+  "deploy": {
+    "preDeployCommand": ["pnpm release:migrate"],
+    "startCommand": "pnpm --filter @visora/api start",
+    "healthcheckPath": "/health",
+    "healthcheckTimeout": 300,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+  }
+}

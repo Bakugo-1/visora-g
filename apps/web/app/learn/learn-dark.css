@@ -1,0 +1,146 @@
+/* Learn dark surfaces: outer study/activity/contribution panels match Profile cards. */
+:root[data-theme="dark"] .learn-library,
+:root[data-theme="dark"] .learn-resources,
+:root[data-theme="dark"] .learn-submissions {
+  border: 1px solid #294047 !important;
+  border-radius: 15px !important;
+  background: #14242B !important;
+  box-shadow: none !important;
+  padding: 18px !important;
+}
+
+:root[data-theme="dark"] .learn-library-heading h2,
+:root[data-theme="dark"] .learn-submissions h2,
+:root[data-theme="dark"] .learn-course-body h3,
+:root[data-theme="dark"] .learn-submission-row>div strong,
+:root[data-theme="dark"] .learn-empty h3,
+:root[data-theme="dark"] .submission-status,
+:root[data-theme="dark"] .learn-submit-heading h3 {
+  color: #EDF6F5 !important;
+}
+
+:root[data-theme="dark"] .learn-kicker,
+:root[data-theme="dark"] .learn-library-heading>a,
+:root[data-theme="dark"] .learn-section-link {
+  color: #78CBC2 !important;
+}
+
+:root[data-theme="dark"] .learn-library-heading,
+:root[data-theme="dark"] .learn-submissions .learn-library-heading,
+:root[data-theme="dark"] .learn-submission-row,
+:root[data-theme="dark"] .learn-resource,
+:root[data-theme="dark"] .learn-resource-list,
+:root[data-theme="dark"] .learn-submit-footer,
+:root[data-theme="dark"] .learn-filter-row,
+:root[data-theme="dark"] .learn-library-actions {
+  border-color: #294047 !important;
+}
+
+:root[data-theme="dark"] .learn-course-card,
+:root[data-theme="dark"] .learn-resource-list,
+:root[data-theme="dark"] .learn-resource,
+:root[data-theme="dark"] .learn-submit-form,
+:root[data-theme="dark"] .learn-submissions,
+:root[data-theme="dark"] .learn-empty,
+:root[data-theme="dark"] .learn-search,
+:root[data-theme="dark"] .learn-search input,
+:root[data-theme="dark"] .learn-resource-tabs,
+:root[data-theme="dark"] .learn-close-button,
+:root[data-theme="dark"] .field-input,
+:root[data-theme="dark"] .field-select,
+:root[data-theme="dark"] .field-textarea {
+  border-color: #294047 !important;
+  background: #17282E !important;
+  color: #EDF6F5 !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .learn-course-card:hover {
+  border-color: #3C5B60 !important;
+  background: #192D33 !important;
+}
+
+:root[data-theme="dark"] .learn-course-body,
+:root[data-theme="dark"] .learn-resource,
+:root[data-theme="dark"] .learn-submission-row {
+  background: #14242B !important;
+}
+
+:root[data-theme="dark"] .learn-course-body p,
+:root[data-theme="dark"] .learn-resource-info span,
+:root[data-theme="dark"] .learn-resource time,
+:root[data-theme="dark"] .learn-submission-row>div span,
+:root[data-theme="dark"] .learn-submission-row>div small,
+:root[data-theme="dark"] .learn-storage-note,
+:root[data-theme="dark"] .learn-submit-footer>span,
+:root[data-theme="dark"] .learn-search-status,
+:root[data-theme="dark"] .learn-empty p,
+:root[data-theme="dark"] .field-label,
+:root[data-theme="dark"] .field-help {
+  color: #A7B7BA !important;
+}
+
+:root[data-theme="dark"] .learn-search input,
+:root[data-theme="dark"] .learn-material-search input,
+:root[data-theme="dark"] .field-input,
+:root[data-theme="dark"] .field-select,
+:root[data-theme="dark"] .field-textarea {
+  color: #EDF6F5 !important;
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #7F9699 !important;
+}
+
+:root[data-theme="dark"] .learn-filter-row button,
+:root[data-theme="dark"] .learn-resource-tabs button,
+:root[data-theme="dark"] .submission-status,
+:root[data-theme="dark"] .submission-file-icon,
+:root[data-theme="dark"] .course-open,
+:root[data-theme="dark"] .learning-row-action,
+:root[data-theme="dark"] .resource-icon,
+:root[data-theme="dark"] .learn-resource .resource-type {
+  border-color: #294047 !important;
+  background: #1A3538 !important;
+  color: #A6DAD2 !important;
+}
+
+:root[data-theme="dark"] .learn-filter-row button.active,
+:root[data-theme="dark"] .learn-resource-tabs button.active,
+:root[data-theme="dark"] .status-approved {
+  border-color: #31574F !important;
+  background: #17372F !important;
+  color: #8FD8C2 !important;
+}
+
+:root[data-theme="dark"] .learn-empty {
+  background: #17282E !important;
+}
+
+:root[data-theme="dark"] .learn-empty>span,
+:root[data-theme="dark"] .submission-file-icon,
+:root[data-theme="dark"] .resource-icon,
+:root[data-theme="dark"] .course-open {
+  border-color: #294047 !important;
+  background: #1A3538 !important;
+  color: #78CBC2 !important;
+}
+
+:root[data-theme="dark"] .learn-action-message {
+  border-color: #31574F !important;
+  background: #17372F !important;
+  color: #9FD9C7 !important;
+}
+
+:root[data-theme="dark"] .learn-action-message.error {
+  border-color: #664144 !important;
+  background: #402829 !important;
+  color: #F0B0B0 !important;
+}
+
+:root[data-theme="dark"] .status-rejected,
+:root[data-theme="dark"] .status-pending-review,
+:root[data-theme="dark"] .status-archived {
+  border-color: #294047 !important;
+}

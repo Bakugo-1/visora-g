@@ -43,6 +43,40 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid rgba(8, 126, 139, .28); outline-offset: 3px; }
 
+/* Prevent horizontal overflow and enforce predictable sizing across all student device widths */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+.app-main,
+.app-content,
+.app-content > *,
+.app-content section,
+.app-content article {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .app-shell,
+  .app-main,
+  .app-content {
+    width: 100%;
+  }
+
+  .app-content {
+    max-width: 100%;
+  }
+}
+
 /* Shared, cross-route primitives */
 .container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
 .mark, .landing-mark { width: 34px; height: 34px; display: inline-grid; place-items: center; flex: 0 0 auto; border-radius: 9px; background: var(--brand-700); color: #fff; font-weight: 850; letter-spacing: -.08em; }
@@ -108,9 +142,157 @@ a { color: inherit; }
 .skip-link { position: fixed; z-index: 9999; top: 8px; left: 8px; transform: translateY(-150%); border-radius: 8px; background: var(--brand-700); padding: 10px 14px; color: #fff; font-size: 12px; font-weight: 800; text-decoration: none; }
 .skip-link:focus { transform: translateY(0); }
 
+/* Visora theme preference */
+:root[data-theme="dark"] {
+  --canvas: #0E1A20;
+  --surface: #14242B;
+  --ink: #EDF5F4;
+  --muted: #A3B3B6;
+  --line: #294047;
+  --brand-950: #09151B;
+  --brand-900: #B7D9D5;
+  --brand-700: #78C9C0;
+  --brand-600: #8CD7CE;
+  --brand-100: #1B3C40;
+  --brand-50: #182E33;
+  --success-soft: #17382F;
+  --warning-soft: #3A321F;
+  --danger-soft: #402829;
+  --information-soft: #19364A;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+
+:root[data-theme="dark"] body {
+  background: #0E1A20;
+}
+
+:root[data-theme="dark"] .app-shell,
+:root[data-theme="dark"] .app-main {
+  background: #0E1A20;
+}
+
+:root[data-theme="dark"] .app-sidebar,
+:root[data-theme="dark"] .app-topbar,
+:root[data-theme="dark"] .search-box,
+:root[data-theme="dark"] .icon-button,
+:root[data-theme="dark"] .topbar-profile,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .profile-section-card,
+:root[data-theme="dark"] .profile-stat-grid article,
+:root[data-theme="dark"] .profile-revamp-details,
+:root[data-theme="dark"] .profile-edit-card,
+:root[data-theme="dark"] .profile-settings-button,
+:root[data-theme="dark"] .profile-revamp.profile-revamp {
+  border-color: #294047;
+  background: #14242B;
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .app-sidebar {
+  background: rgba(14, 26, 32, .96);
+}
+
+:root[data-theme="dark"] .app-topbar {
+  background: rgba(14, 26, 32, .88);
+}
+
+:root[data-theme="dark"] .app-sidebar .app-nav a,
+:root[data-theme="dark"] .search-box,
+:root[data-theme="dark"] .search-box kbd,
+:root[data-theme="dark"] .icon-button,
+:root[data-theme="dark"] .profile-empty-copy,
+:root[data-theme="dark"] .profile-stat-grid p,
+:root[data-theme="dark"] .profile-stat-grid small,
+:root[data-theme="dark"] .profile-preferences-heading p,
+:root[data-theme="dark"] .profile-preferences label,
+:root[data-theme="dark"] .profile-section-heading>span,
+:root[data-theme="dark"] .profile-revamp-meta small,
+:root[data-theme="dark"] .profile-academic-card>p:not(.premium-eyebrow),
+:root[data-theme="dark"] .profile-edit-grid label {
+  color: #A3B3B6;
+}
+
+:root[data-theme="dark"] .app-sidebar .app-nav a:hover,
+:root[data-theme="dark"] .app-sidebar .app-nav a.active,
+:root[data-theme="dark"] .nav-icon-wrap,
+:root[data-theme="dark"] .profile-revamp .profile-revamp-identity>span,
+:root[data-theme="dark"] .profile-stat-icon,
+:root[data-theme="dark"] .profile-card-icon,
+:root[data-theme="dark"] .profile-interest-tags span,
+:root[data-theme="dark"] .profile-academic-details span,
+:root[data-theme="dark"] .profile-saved-list>a,
+:root[data-theme="dark"] .profile-saved-list>article,
+:root[data-theme="dark"] .profile-edit-grid input,
+:root[data-theme="dark"] .profile-edit-grid textarea {
+  border-color: #294047;
+  background: #192B32;
+  color: #EDF5F4;
+}
+
+:root[data-theme="dark"] .app-sidebar .app-nav a.active {
+  background: linear-gradient(100deg, #1B3438, #16272D);
+  color: #D8EAE7;
+}
+
+:root[data-theme="dark"] .profile-revamp.profile-revamp {
+  background: linear-gradient(110deg, #173039 0%, #14242B 58%, #192E32 100%);
+}
+
+:root[data-theme="dark"] .profile-revamp .profile-revamp-main,
+:root[data-theme="dark"] .profile-revamp .profile-revamp-identity h1,
+:root[data-theme="dark"] .profile-stat-grid strong,
+:root[data-theme="dark"] .profile-section-heading h2,
+:root[data-theme="dark"] .profile-preferences-heading h2,
+:root[data-theme="dark"] .profile-revamp-meta strong,
+:root[data-theme="dark"] .profile-academic-card h2,
+:root[data-theme="dark"] .profile-saved-list strong,
+:root[data-theme="dark"] .profile-edit-grid input,
+:root[data-theme="dark"] .profile-edit-grid textarea {
+  color: #EDF5F4;
+}
+
+:root[data-theme="dark"] .profile-revamp .profile-revamp-details,
+:root[data-theme="dark"] .profile-revamp .profile-revamp-meta>span,
+:root[data-theme="dark"] .profile-section-heading,
+:root[data-theme="dark"] .profile-preferences label,
+:root[data-theme="dark"] .profile-saved-list>a,
+:root[data-theme="dark"] .profile-saved-list>article,
+:root[data-theme="dark"] .profile-academic-details span {
+  border-color: #294047;
+}
+
+:root[data-theme="dark"] .profile-revamp .profile-revamp-edit,
+:root[data-theme="dark"] .button-secondary {
+  border-color: #36535A;
+  background: #192B32;
+  color: #EDF5F4;
+}
+
+:root[data-theme="dark"] .theme-toggle { background: #14242B; }
+
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes shimmer { to { background-position: -200% 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Visora PNG logo sizing */
+.app-logo-mark {
+  width: 38px;
+  height: 38px;
+  display: block;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+.app-logo-mark-large {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto;
+}
+.landing-mark img,
+.app-logo-mark {
+  border-radius: 10px;
 }

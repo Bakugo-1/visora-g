@@ -6,7 +6,7 @@ export default function AdminSignInPage() {
     <main className="admin-auth-layout">
       <section className="admin-auth-panel">
         <Link href="/" className="admin-auth-brand" aria-label="Visora admin home">
-          <span>V</span>
+          <span> <img className="admin-logo-mark" src="/assets/images/visora.png" alt="Visora" /></span>
           <div><strong>Visora</strong><small>Administration</small></div>
         </Link>
 

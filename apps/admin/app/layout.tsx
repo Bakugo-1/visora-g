@@ -3,6 +3,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { Manrope } from "next/font/google";
 import "./globals.css";
 import "./sign-in/sign-in.css";
+import "./admin-dashboard.css";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 

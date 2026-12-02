@@ -1,0 +1,181 @@
+/* Dedicated Practice dark palette: profile-matched surfaces and readable hierarchy. */
+:root[data-theme="dark"] .practice-overview-stats article,
+:root[data-theme="dark"] .practice-resume-card,
+:root[data-theme="dark"] .practice-catalog,
+:root[data-theme="dark"] .practice-history,
+:root[data-theme="dark"] .practice-test-card,
+:root[data-theme="dark"] .practice-filters select,
+:root[data-theme="dark"] .practice-search,
+:root[data-theme="dark"] .practice-back-link,
+:root[data-theme="dark"] .question-browser,
+:root[data-theme="dark"] .question-preview-card,
+:root[data-theme="dark"] .flashcard-due-toggle,
+:root[data-theme="dark"] .flashcard-session,
+:root[data-theme="dark"] .flashcard-flip-card,
+:root[data-theme="dark"] .test-setup-hero,
+:root[data-theme="dark"] .test-setup-card,
+:root[data-theme="dark"] .attempt-header,
+:root[data-theme="dark"] .attempt-question-card,
+:root[data-theme="dark"] .attempt-question-nav,
+:root[data-theme="dark"] .attempt-timer,
+:root[data-theme="dark"] .attempt-untimed,
+:root[data-theme="dark"] .result-summary,
+:root[data-theme="dark"] .result-breakdown,
+:root[data-theme="dark"] .result-review-section,
+:root[data-theme="dark"] .result-question-card,
+:root[data-theme="dark"] .result-explanation,
+:root[data-theme="dark"] .history-panel {
+  border-color: #294047 !important;
+  background: #14242B !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] .practice-resume-card,
+:root[data-theme="dark"] .test-setup-hero,
+:root[data-theme="dark"] .result-summary,
+:root[data-theme="dark"] .attempt-header,
+:root[data-theme="dark"] .flashcard-session {
+  background: linear-gradient(145deg, #173039, #122128 72%, #183036) !important;
+}
+
+:root[data-theme="dark"] .practice-overview-stats strong,
+:root[data-theme="dark"] .practice-catalog-heading h2,
+:root[data-theme="dark"] .practice-test-content h3,
+:root[data-theme="dark"] .practice-history-copy strong,
+:root[data-theme="dark"] .practice-resume-card>div strong,
+:root[data-theme="dark"] .question-preview-card h2,
+:root[data-theme="dark"] .attempt-header h1,
+:root[data-theme="dark"] .attempt-question-card h2,
+:root[data-theme="dark"] .attempt-question-card h3,
+:root[data-theme="dark"] .result-summary h1,
+:root[data-theme="dark"] .result-review-section h2,
+:root[data-theme="dark"] .result-question-card h3,
+:root[data-theme="dark"] .flashcard-session strong,
+:root[data-theme="dark"] .flashcard-flip-card strong,
+:root[data-theme="dark"] .test-setup-hero h1,
+:root[data-theme="dark"] .test-setup-card h2,
+:root[data-theme="dark"] .practice-catalog-heading h2,
+:root[data-theme="dark"] .premium-page-header h1 {
+  color: #EDF6F5 !important;
+}
+
+:root[data-theme="dark"] .practice-overview-stats small,
+:root[data-theme="dark"] .practice-catalog-heading>div>p:last-child,
+:root[data-theme="dark"] .practice-test-content p,
+:root[data-theme="dark"] .practice-history-copy small,
+:root[data-theme="dark"] .practice-resume-card>div small,
+:root[data-theme="dark"] .practice-result-status,
+:root[data-theme="dark"] .practice-history-score,
+:root[data-theme="dark"] .question-preview-meta,
+:root[data-theme="dark"] .question-option-preview,
+:root[data-theme="dark"] .question-answer-hint,
+:root[data-theme="dark"] .question-result-heading span,
+:root[data-theme="dark"] .attempt-question-top,
+:root[data-theme="dark"] .attempt-question-meta,
+:root[data-theme="dark"] .attempt-question-footer,
+:root[data-theme="dark"] .attempt-question-nav small,
+:root[data-theme="dark"] .attempt-header-status small,
+:root[data-theme="dark"] .result-summary>div>p,
+:root[data-theme="dark"] .result-review-section p,
+:root[data-theme="dark"] .result-question-top,
+:root[data-theme="dark"] .flashcard-session-top,
+:root[data-theme="dark"] .flashcard-due-toggle,
+:root[data-theme="dark"] .flashcard-reminder,
+:root[data-theme="dark"] .flashcard-session-footer,
+:root[data-theme="dark"] .test-setup-hero>div>p:last-child,
+:root[data-theme="dark"] .test-setup-facts,
+:root[data-theme="dark"] .test-timing-choice,
+:root[data-theme="dark"] .test-integrity-note,
+:root[data-theme="dark"] .premium-page-header>div>p:last-child {
+  color: #A7B7BA !important;
+}
+
+:root[data-theme="dark"] .practice-stat-icon,
+:root[data-theme="dark"] .practice-resume-card>span,
+:root[data-theme="dark"] .practice-test-icon,
+:root[data-theme="dark"] .practice-history-icon,
+:root[data-theme="dark"] .practice-test-open,
+:root[data-theme="dark"] .practice-back-link,
+:root[data-theme="dark"] .question-type-pill,
+:root[data-theme="dark"] .question-difficulty,
+:root[data-theme="dark"] .attempt-timer,
+:root[data-theme="dark"] .attempt-untimed,
+:root[data-theme="dark"] .attempt-question-nav button,
+:root[data-theme="dark"] .result-summary-icon,
+:root[data-theme="dark"] .result-explanation,
+:root[data-theme="dark"] .flashcard-face-label,
+:root[data-theme="dark"] .flashcard-rating,
+:root[data-theme="dark"] .test-setup-icon,
+:root[data-theme="dark"] .test-setup-facts span {
+  border-color: #294047 !important;
+  background: #1A3538 !important;
+  color: #78CBC2 !important;
+}
+
+:root[data-theme="dark"] .practice-search,
+:root[data-theme="dark"] .practice-filters select,
+:root[data-theme="dark"] .practice-search input,
+:root[data-theme="dark"] .question-filter-grid select,
+:root[data-theme="dark"] .question-year-input,
+:root[data-theme="dark"] .question-search,
+:root[data-theme="dark"] .attempt-options label,
+:root[data-theme="dark"] .attempt-answer-card textarea,
+:root[data-theme="dark"] .flashcard-due-toggle,
+:root[data-theme="dark"] .test-timing-choice label,
+:root[data-theme="dark"] .test-timing-choice input {
+  border-color: #294047 !important;
+  background: #17282E !important;
+  color: #EDF6F5 !important;
+}
+
+:root[data-theme="dark"] .practice-search input,
+:root[data-theme="dark"] .question-filter-grid input,
+:root[data-theme="dark"] .question-year-input,
+:root[data-theme="dark"] .attempt-answer-card textarea,
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #EDF6F5 !important;
+}
+
+:root[data-theme="dark"] .practice-catalog-heading>a,
+:root[data-theme="dark"] .practice-flashcard-link,
+:root[data-theme="dark"] .practice-test-meta,
+:root[data-theme="dark"] .practice-history-score,
+:root[data-theme="dark"] .premium-eyebrow,
+:root[data-theme="dark"] .attempt-exit,
+:root[data-theme="dark"] .result-explanation strong,
+:root[data-theme="dark"] .test-setup-facts span svg {
+  color: #78CBC2 !important;
+}
+
+:root[data-theme="dark"] .practice-history-row,
+:root[data-theme="dark"] .practice-history-row,
+:root[data-theme="dark"] .practice-catalog-heading,
+:root[data-theme="dark"] .practice-result-status,
+:root[data-theme="dark"] .question-result-heading,
+:root[data-theme="dark"] .attempt-question-footer,
+:root[data-theme="dark"] .attempt-question-nav,
+:root[data-theme="dark"] .result-review-section header,
+:root[data-theme="dark"] .result-question-card,
+:root[data-theme="dark"] .flashcard-session-footer,
+:root[data-theme="dark"] .test-setup-actions,
+:root[data-theme="dark"] .test-integrity-note {
+  border-color: #294047 !important;
+}
+
+:root[data-theme="dark"] .practice-result-status.graded,
+:root[data-theme="dark"] .submission-status.status-approved,
+:root[data-theme="dark"] .result-question-card.correct,
+:root[data-theme="dark"] .test-timing-choice label:has(input:checked) {
+  border-color: #31574F !important;
+  background: #17372F !important;
+  color: #8FD8C2 !important;
+}
+
+:root[data-theme="dark"] .practice-result-status.expired,
+:root[data-theme="dark"] .result-question-card.incorrect,
+:root[data-theme="dark"] .attempt-timer.urgent {
+  border-color: #664144 !important;
+  background: #402829 !important;
+  color: #EFABAB !important;
+}

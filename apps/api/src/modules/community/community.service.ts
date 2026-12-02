@@ -1,10 +1,11 @@
 import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
 import { EnrollmentStatus, PostStatus, ReportStatus } from "@prisma/client";
 import { PrismaService } from "../../common/prisma.service";
+import { MaterialStorageService, type UploadedCommunityImage } from "../../common/material-storage.service";
 
 @Injectable()
 export class CommunityService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService, private readonly materialStorage: MaterialStorageService) {}
 
   private async loadUser(clerkUserId: string) {
     const user = await this.prisma.user.findUnique({
@@ -78,14 +79,18 @@ export class CommunityService {
         const name = peer.profile?.displayName || [peer.firstName, peer.lastName].filter(Boolean).join(" ") || "Student";
         return { id: peer.id, name, initials: this.initials(name), avatarUrl: peer.avatarUrl, followed: followedIds.has(peer.id) };
       }),
-      posts: posts.map((post) => {
+      posts: await Promise.all(posts.map(async (post) => {
         const name = post.author.profile?.displayName || [post.author.firstName, post.author.lastName].filter(Boolean).join(" ") || "Student";
         return {
           id: post.id,
           content: post.content,
           createdAt: post.createdAt,
           author: { id: post.authorId, name, initials: this.initials(name), avatarUrl: post.author.avatarUrl, university: post.author.enrollment?.university.name ?? null, program: post.author.enrollment?.program.name ?? null },
-          media: post.media.map((item) => ({ id: item.id, fileKey: item.fileKey, mimeType: item.mimeType })),
+          media: await Promise.all(post.media.map(async (item) => ({
+            id: item.id,
+            mimeType: item.mimeType,
+            url: await this.materialStorage.createMediaReadUrl(item.fileKey, item.mimeType),
+          }))),
           likeCount: post._count.likes,
           commentCount: post._count.comments,
           savedCount: post._count.saves,
@@ -100,17 +105,42 @@ export class CommunityService {
             replies: comment.replies.map((reply) => ({ id: reply.id, content: reply.content, createdAt: reply.createdAt, author: { id: reply.authorId, name: reply.author.profile?.displayName || [reply.author.firstName, reply.author.lastName].filter(Boolean).join(" ") || "Student", initials: this.initials(reply.author.profile?.displayName || [reply.author.firstName, reply.author.lastName].filter(Boolean).join(" ") || "Student") } })),
           })),
         };
-      }),
+      })),
     };
   }
 
-  async createPost(clerkUserId: string, body: Record<string, unknown>) {
+  async createPost(clerkUserId: string, body: Record<string, unknown>, images: UploadedCommunityImage[] = []) {
     const user = await this.loadUser(clerkUserId);
     this.requireUniversity(user);
     const content = typeof body.content === "string" ? body.content.trim() : "";
-    if (!content) throw new BadRequestException("Write something before posting");
+    if (!content && !images.length) throw new BadRequestException("Write a post or attach an image before publishing");
     if (content.length > 3000) throw new BadRequestException("Posts may not exceed 3000 characters");
-    return this.prisma.post.create({ data: { authorId: user.id, content, status: PostStatus.PUBLISHED } });
+    const storedImages: Array<{ key: string; mimeType: string }> = [];
+    try {
+      for (const image of images) {
+        const mimeType = image.mimetype.toLowerCase();
+        const bytes = image.buffer;
+        const isJpeg = mimeType === "image/jpeg" && bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+        const isPng = mimeType === "image/png" && bytes.length >= 8 && bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+        const isWebp = mimeType === "image/webp" && bytes.length >= 12 && bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP";
+        if (!isJpeg && !isPng && !isWebp) throw new BadRequestException("Only valid JPEG, PNG, or WebP images are supported");
+        if (!image.size || image.size > 8 * 1024 * 1024) throw new BadRequestException("Each image must be smaller than 8 MB");
+        storedImages.push(await this.materialStorage.uploadCommunityImage(image, mimeType));
+      }
+
+      return await this.prisma.post.create({
+        data: {
+          authorId: user.id,
+          content,
+          status: PostStatus.PUBLISHED,
+          media: { create: storedImages.map((image, sortOrder) => ({ fileKey: image.key, mimeType: image.mimeType, sortOrder })) },
+        },
+        include: { media: true },
+      });
+    } catch (error) {
+      await Promise.all(storedImages.map((image) => this.materialStorage.delete(image.key).catch(() => undefined)));
+      throw error;
+    }
   }
 
   async deletePost(clerkUserId: string, postId: string) {

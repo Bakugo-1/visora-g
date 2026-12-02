@@ -83,7 +83,7 @@ export default function PastQuestionsPage() {
 
   return (
     <AppShell active="Practice">
-      <Link className="course-back-link" href="/practice"><ArrowLeft size={16} /> Practice</Link>
+      <Link className="practice-back-link" href="/practice"><ArrowLeft size={16} aria-hidden="true" /><span>Back to practice</span></Link>
       <header className="premium-page-header"><div><p className="premium-eyebrow">PRACTICE LIBRARY</p><h1>Past questions</h1><p>Filter previous exam questions by course, topic and difficulty.</p></div></header>
       <section className="question-browser">
         <div className="question-filter-grid">
