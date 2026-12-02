@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useAuth, useUser } from "@clerk/nextjs";
 import { useEffect, useState } from "react";
+import { getApiUrl, readApiError } from "../../lib/api-config";
 
 interface University { id: string; name: string; shortName?: string | null }
 interface Program { id: string; name: string; code?: string | null }
@@ -38,19 +39,22 @@ export default function OnboardingPage() {
       setAccountStatus("checking");
       setAccountError("");
       try {
+        const apiUrl = getApiUrl();
         const token = await getToken();
         if (!token) throw new Error("Your sign-in session could not be verified.");
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001"}/users/provision`, {
+        const response = await fetch(`${apiUrl}/users/provision`, {
           method: "POST",
           headers: { Authorization: `Bearer ${token}` },
         });
-        if (!response.ok) throw new Error("We couldn't verify your student account. Please try again.");
+        if (!response.ok) throw new Error(await readApiError(response, "We couldn't verify your student account"));
         const account = (await response.json()) as { enrollment?: { status?: string } | null };
         if (!cancelled && account.enrollment?.status === "ACTIVE") window.location.replace("/home");
         else if (!cancelled) setAccountStatus("ready");
-      } catch {
+      } catch (caught) {
         if (!cancelled) {
-          setAccountError("We couldn't verify your account. Check your connection and try again.");
+          setAccountError(caught instanceof TypeError
+            ? "The API could not be reached. Check NEXT_PUBLIC_API_URL and WEB_ORIGINS, then try again."
+            : caught instanceof Error ? caught.message : "We couldn't verify your account. Check your connection and try again.");
           setAccountStatus("error");
         }
       }
@@ -63,7 +67,7 @@ export default function OnboardingPage() {
   }, [accountRetry, getToken, isLoaded, isSignedIn]);
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001"}/academic/universities`)
+    fetch(`${getApiUrl()}/academic/universities`)
       .then(async (response) => {
         if (!response.ok) throw new Error(`University service returned ${response.status}`);
         return response.json() as Promise<University[]>;
@@ -81,7 +85,7 @@ export default function OnboardingPage() {
     setPrograms([]);
     setLevels([]);
     if (!universityId) return;
-    fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001"}/academic/universities/${universityId}/programs`)
+    fetch(`${getApiUrl()}/academic/universities/${universityId}/programs`)
       .then((response) => {
         if (!response.ok) throw new Error("Unable to load programmes");
         return response.json();
@@ -94,7 +98,7 @@ export default function OnboardingPage() {
     setAcademicLevelId("");
     setLevels([]);
     if (!programId) return;
-    fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001"}/academic/programs/${programId}/levels`)
+    fetch(`${getApiUrl()}/academic/programs/${programId}/levels`)
       .then((response) => {
         if (!response.ok) throw new Error("Unable to load academic levels");
         return response.json();
@@ -108,7 +112,7 @@ export default function OnboardingPage() {
     setLoading(true);
     try {
       const token = await getToken();
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
+      const apiUrl = getApiUrl();
       const provisionResponse = await fetch(`${apiUrl}/users/provision`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },

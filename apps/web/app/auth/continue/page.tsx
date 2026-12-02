@@ -2,12 +2,15 @@
 
 import { useAuth } from "@clerk/nextjs";
 import { useEffect, useState } from "react";
+import { getApiUrl, readApiError } from "../../../lib/api-config";
+
+// API URL is resolved inside the effect so configuration failures are shown in the page.
+// If this was a server component, the error would be thrown during module initialization and
+// the user would see a blank page or an error page instead of the actual error.
 
 interface ProvisionedUser {
   enrollment?: { status?: string } | null;
 }
-
-const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
 export default function ContinuePage() {
   const { getToken, isLoaded, isSignedIn } = useAuth();
@@ -25,6 +28,7 @@ export default function ContinuePage() {
     async function resolveDestination() {
       setError("");
       try {
+        const apiUrl = getApiUrl();
         const token = await getToken();
         if (!token) throw new Error("Your session could not be verified. Please sign in again.");
 
@@ -32,7 +36,7 @@ export default function ContinuePage() {
           method: "POST",
           headers: { Authorization: `Bearer ${token}` },
         });
-        if (!response.ok) throw new Error("We couldn't load your student profile. Please try again.");
+        if (!response.ok) throw new Error(await readApiError(response, "We couldn't create or load your student profile"));
 
         const user = (await response.json()) as ProvisionedUser;
         if (!cancelled) {
@@ -40,7 +44,13 @@ export default function ContinuePage() {
           window.location.replace(destination);
         }
       } catch (caught) {
-        if (!cancelled) setError(caught instanceof Error ? caught.message : "Unable to continue. Please try again.");
+        if (!cancelled) {
+          if (caught instanceof TypeError) {
+            setError("The API could not be reached. Check NEXT_PUBLIC_API_URL and Railway CORS/WEB_ORIGINS, then try again.");
+          } else {
+            setError(caught instanceof Error ? caught.message : "Unable to continue. Please try again.");
+          }
+        }
       }
     }
 
